@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python | List & Dictionary Comprehensions</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+:root{
+ --bg:#0b1020;--panel:#121a2e;--panel2:#17223a;--line:#293653;--text:#e8eefb;
+ --muted:#a7b4cc;--cyan:#67e8f9;--blue:#8ba7ff;--green:#86efac;--yellow:#fcd34d;
+ --pink:#f9a8d4;--red:#fda4af;--code:#080e1b;--shadow:0 18px 50px #0005;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 12% 0%,#1a2b4d 0,transparent 32%),var(--bg);color:var(--text);font-family:'Vazirmatn',sans-serif;line-height:1.95}
+.wrap{max-width:1120px;margin:auto;padding:34px 22px 80px}
+.hero{position:relative;overflow:hidden;padding:48px 42px;border:1px solid #344466;border-radius:28px;background:linear-gradient(125deg,#17294a,#11192d 65%,#202b48);box-shadow:var(--shadow)}
+.hero:after{content:"{}";position:absolute;left:35px;top:-40px;font:800 210px 'JetBrains Mono';color:#ffffff0a;direction:ltr}
+.eyebrow{color:var(--cyan);font-weight:700;letter-spacing:1px;font-size:.85rem}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.3;margin:12px 0}
+.hero p{max-width:760px;color:#c5d1e7;font-size:1.05rem;margin:12px 0 0}
+.pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}
+.pill{border:1px solid #536789;border-radius:30px;padding:4px 13px;color:#dbeafe;font-size:.83rem}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 30px}
+nav a{color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:10px;font-size:.88rem}
+nav a:hover{color:var(--cyan);border-color:var(--cyan)}
+section{margin:26px 0;padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#121b30,#10182a)}
+h2{font-size:1.45rem;margin:0 0 18px;color:#f2f6ff}
+h2 .num{color:var(--cyan);font:600 .9rem 'JetBrains Mono';direction:ltr;display:inline-block;margin-left:8px}
+h3{font-size:1.08rem;color:var(--blue);margin:24px 0 8px}
+p{margin:8px 0;color:#d2dced}
+strong{color:#fff}
+.muted{color:var(--muted)}
+.callout{border-right:4px solid var(--cyan);background:#10283a;padding:14px 18px;border-radius:12px;margin:16px 0}
+.warn{border-color:var(--yellow);background:#302817}
+.good{border-color:var(--green);background:#142c25}
+.bad{border-color:var(--red);background:#301d2a}
+code,pre{font-family:'JetBrains Mono',monospace;direction:ltr;text-align:left}
+code{color:#a5f3fc;background:#091323;padding:2px 6px;border-radius:5px;font-size:.92em}
+pre{background:var(--code);border:1px solid #273650;border-radius:13px;padding:18px;overflow-x:auto;color:#e2e8f0;line-height:1.7;font-size:.9rem;margin:12px 0}
+.kw{color:#c4b5fd}.fn{color:#93c5fd}.str{color:#86efac}.numc{color:#fcd34d}.com{color:#8292ac;font-style:italic}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px;margin:14px 0}
+.card{padding:17px;border:1px solid var(--line);background:#0e1729;border-radius:14px}
+.card h3{margin:0 0 8px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.94rem}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:right;vertical-align:top}
+th{background:#1b2a45;color:var(--cyan)}
+td{color:#d4deef}
+.ltr{direction:ltr;text-align:left;display:block}
+.tag{display:inline-block;font-size:.78rem;padding:2px 9px;border-radius:20px;background:#233653;color:#b9d6ff;margin:2px}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;background:#0e1729}
+summary{cursor:pointer;color:var(--cyan);font-weight:600}
+footer{text-align:center;color:var(--muted);padding:28px 0 0;font-size:.85rem}
+@media(max-width:650px){.wrap{padding:16px 12px 50px}.hero{padding:30px 22px}section{padding:20px 16px}pre{font-size:.8rem;padding:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+ <div class="eyebrow">PYTHON • CORE LANGUAGE • DATA-ORIENTED PROGRAMMING</div>
+ <h1>List &amp; Dictionary Comprehensions</h1>
+ <p>یک روش فشرده، خوانا و قدرتمند برای ساختن collectionها از روی داده‌های موجود؛ با تمرکز بر منطق، فیلترکردن داده و کاربردهای واقعی در تحلیل داده.</p>
+ <div class="pills"><span class="pill">List Comprehension</span><span class="pill">Dictionary Comprehension</span><span class="pill">Conditions</span><span class="pill">Nested Comprehensions</span><span class="pill">Performance &amp; Best Practices</span></div>
+</header>
+
+<nav>
+<a href="#concept">مفهوم</a><a href="#list">List</a><a href="#dict">Dictionary</a><a href="#conditions">شرط‌ها</a><a href="#nested">تو در تو</a><a href="#pitfalls">اشتباهات رایج</a><a href="#practice">تمرین</a>
+</nav>
+
+<section id="concept">
+<h2><span class="num">01</span> ایده‌ی اصلی: Comprehension چیست؟</h2>
+<p>Comprehension یک ساختار زبانی در پایتون است که به ما اجازه می‌دهد از روی یک iterable مانند <code>list</code>، <code>tuple</code>، <code>set</code> یا <code>range</code> یک collection جدید بسازیم؛ آن هم با امکان تبدیل هر عضو و فیلترکردن اعضا.</p>
+<p>به‌جای اینکه ابتدا یک لیست خالی بسازیم، با حلقه روی داده‌ها حرکت کنیم و در هر مرحله <code>append()</code> بزنیم، می‌توانیم منطق ساخت collection را در یک عبارت بنویسیم.</p>
+<div class="grid">
+ <div class="card"><h3>Transformation</h3><p>تبدیل هر عضو؛ مثلاً تبدیل قیمت‌ها از دلار به یورو.</p></div>
+ <div class="card"><h3>Filtering</h3><p>نگه‌داشتن فقط اعضایی که شرط مشخصی دارند.</p></div>
+ <div class="card"><h3>Mapping</h3><p>ساختن مقدار جدید بر اساس مقدار قبلی؛ مثلاً نام کاربر به طول نام.</p></div>
+</div>
+<h3>مقایسه‌ی روش معمول و comprehension</h3>
+<pre><span class="com"># Traditional loop</span>
+numbers = [1, 2, 3, 4, 5]
+squares = []
+
+<span class="kw">for</span> number <span class="kw">in</span> numbers:
+    squares.append(number ** 2)
+
+<span class="com"># List comprehension</span>
+squares = [number ** 2 <span class="kw">for</span> number <span class="kw">in</span> numbers]</pre>
+<div class="callout"><strong>نکته‌ی کلیدی:</strong> هر دو کد یک خروجی تولید می‌کنند. تفاوت اصلی در شیوه‌ی بیان است، نه در هدف. Comprehension قرار نیست جای تمام حلقه‌ها را بگیرد.</div>
+</section>
+
+<section id="list">
+<h2><span class="num">02</span> List Comprehension</h2>
+<p>List comprehension یک <strong>لیست جدید</strong> می‌سازد و اعضای آن را بر اساس یک iterable تولید می‌کند.</p>
+<h3>ساختار پایه</h3>
+<pre>[expression <span class="kw">for</span> item <span class="kw">in</span> iterable]</pre>
+<table>
+<tr><th>بخش</th><th>معنا</th><th>مثال</th></tr>
+<tr><td><code>expression</code></td><td>مقداری که قرار است وارد لیست جدید شود.</td><td><code>item * 2</code></td></tr>
+<tr><td><code>for item in iterable</code></td><td>حرکت روی اعضای داده‌ی ورودی.</td><td><code>for item in numbers</code></td></tr>
+</table>
+<h3>مثال ۱: تولید مقادیر جدید</h3>
+<pre>numbers = [1, 2, 3, 4, 5]
+
+doubled = [n * 2 <span class="kw">for</span> n <span class="kw">in</span> numbers]
+<span class="fn">print</span>(doubled)
+<span class="com"># [2, 4, 6, 8, 10]</span></pre>
+<h3>مثال ۲: تبدیل رشته‌ها</h3>
+<pre>names = [<span class="str">"sara"</span>, <span class="str">"ali"</span>, <span class="str">"mina"</span>]
+
+upper_names = [name.upper() <span class="kw">for</span> name <span class="kw">in</span> names]
+<span class="com"># ['SARA', 'ALI', 'MINA']</span></pre>
+<h3>مثال ۳: استخراج ویژگی از داده‌های ساختاریافته</h3>
+<pre>users = [
+    {<span class="str">"name"</span>: <span class="str">"Sara"</span>, <span class="str">"age"</span>: 21},
+    {<span class="str">"name"</span>: <span class="str">"Ali"</span>, <span class="str">"age"</span>: 25},
+    {<span class="str">"name"</span>: <span class="str">"Mina"</span>, <span class="str">"age"</span>: 19}
+]
+
+user_names = [user[<span class="str">"name"</span>] <span class="kw">for</span> user <span class="kw">in</span> users]
+<span class="com"># ['Sara', 'Ali', 'Mina']</span></pre>
+<div class="callout good"><strong>ارتباط با مسیر داده:</strong> این الگو برای استخراج یک ستون از مجموعه‌ای از رکوردها مفید است؛ البته در پروژه‌های واقعی ممکن است داده را با ابزارهای تخصصی‌تری مثل Pandas پردازش کنی.</div>
+</section>
+
+<section id="conditions">
+<h2><span class="num">03</span> شرط‌ها در List Comprehension</h2>
+<h3>الف) فیلترکردن با if در انتهای عبارت</h3>
+<p>وقتی می‌خواهیم فقط بعضی اعضا وارد لیست جدید شوند، <code>if</code> را بعد از بخش <code>for</code> می‌آوریم.</p>
+<pre>[expression <span class="kw">for</span> item <span class="kw">in</span> iterable <span class="kw">if</span> condition]</pre>
+<pre>numbers = [1, 2, 3, 4, 5, 6, 7, 8]
+
+evens = [n <span class="kw">for</span> n <span class="kw">in</span> numbers <span class="kw">if</span> n % 2 == 0]
+<span class="com"># [2, 4, 6, 8]</span></pre>
+<p>معنای آن: «برای هر <code>n</code>، اگر شرط برقرار بود، خود <code>n</code> را وارد لیست کن.» اگر شرط برقرار نباشد، آن عضو کاملاً حذف می‌شود.</p>
+<h3>ب) شرط if-else برای انتخاب مقدار</h3>
+<p>اگر می‌خواهیم برای <strong>تمام اعضا</strong> مقداری تولید کنیم، اما مقدار تولیدشده به شرط وابسته باشد، عبارت شرطی را قبل از <code>for</code> می‌نویسیم.</p>
+<pre>[value_if_true <span class="kw">if</span> condition <span class="kw">else</span> value_if_false
+ <span class="kw">for</span> item <span class="kw">in</span> iterable]</pre>
+<pre>numbers = [1, 2, 3, 4, 5]
+
+labels = [<span class="str">"even"</span> <span class="kw">if</span> n % 2 == 0 <span class="kw">else</span> <span class="str">"odd"</span>
+          <span class="kw">for</span> n <span class="kw">in</span> numbers]
+<span class="com"># ['odd', 'even', 'odd', 'even', 'odd']</span></pre>
+<div class="callout warn"><strong>تفاوت حیاتی:</strong><br>
+<code>[n for n in numbers if n &gt; 0]</code> اعضای نامنطبق را حذف می‌کند.<br>
+<code>[n if n &gt; 0 else 0 for n in numbers]</code> برای همه‌ی اعضا خروجی می‌سازد و مقدار نامنطبق را با صفر جایگزین می‌کند.</div>
+<h3>ج) ترکیب فیلتر و تبدیل شرطی</h3>
+<pre>numbers = [-3, -1, 0, 2, 4, 7]
+
+result = [n * 10 <span class="kw">if</span> n % 2 == 0 <span class="kw">else</span> n
+          <span class="kw">for</span> n <span class="kw">in</span> numbers
+          <span class="kw">if</span> n != 0]
+<span class="com"># [-3, -1, 20, 40, 7]</span></pre>
+<p>در این مثال ابتدا اعضای صفر حذف می‌شوند؛ سپس برای هر عضو باقی‌مانده، expression تصمیم می‌گیرد چه مقداری تولید شود.</p>
+</section>
+
+<section id="dict">
+<h2><span class="num">04</span> Dictionary Comprehension</h2>
+<p>Dictionary comprehension یک دیکشنری جدید می‌سازد. در هر دور حلقه باید یک <strong>کلید و مقدار</strong> تولید کنیم.</p>
+<h3>ساختار پایه</h3>
+<pre>{key_expression: value_expression <span class="kw">for</span> item <span class="kw">in</span> iterable}</pre>
+<p>تفاوت ظاهری مهم: در لیست از <code>[]</code> استفاده می‌کنیم؛ در دیکشنری از <code>{key: value}</code>.</p>
+<h3>مثال ۱: ساخت دیکشنری از یک لیست</h3>
+<pre>names = [<span class="str">"Sara"</span>, <span class="str">"Ali"</span>, <span class="str">"Mina"</span>]
+
+name_lengths = {name: len(name) <span class="kw">for</span> name <span class="kw">in</span> names}
+<span class="com"># {'Sara': 4, 'Ali': 3, 'Mina': 4}</span></pre>
+<h3>مثال ۲: تبدیل کلیدها و مقادیر دیکشنری موجود</h3>
+<pre>prices = {<span class="str">"book"</span>: 100, <span class="str">"pen"</span>: 20, <span class="str">"bag"</span>: 500}
+
+discounted = {
+    product: price * 0.9
+    <span class="kw">for</span> product, price <span class="kw">in</span> prices.items()
+}
+<span class="com"># {'book': 90.0, 'pen': 18.0, 'bag': 450.0}</span></pre>
+<p><code>items()</code> به ما جفت‌های <code>(key, value)</code> می‌دهد؛ بنابراین می‌توانیم در حلقه هر دو را جداگانه دریافت کنیم.</p>
+<h3>مثال ۳: معکوس‌کردن کلید و مقدار</h3>
+<pre>countries = {
+    <span class="str">"Iran"</span>: <span class="str">"Tehran"</span>,
+    <span class="str">"France"</span>: <span class="str">"Paris"</span>,
+    <span class="str">"Japan"</span>: <span class="str">"Tokyo"</span>
+}
+
+capital_to_country = {
+    capital: country
+    <span class="kw">for</span> country, capital <span class="kw">in</span> countries.items()
+}</pre>
+<div class="callout warn"><strong>مراقب باشید:</strong> اگر چند کلید به یک مقدار یکسان تبدیل شوند، هنگام معکوس‌سازی کلیدهای تکراری ایجاد می‌شود. در دیکشنری، کلید تکراری نگه داشته نمی‌شود و مقدار آخر جای مقدار قبلی را می‌گیرد.</div>
+<h3>مثال ۴: ساخت دیکشنری با enumerate</h3>
+<pre>subjects = [<span class="str">"Python"</span>, <span class="str">"SQL"</span>, <span class="str">"Linux"</span>]
+
+indexed = {index: subject
+           <span class="kw">for</span> index, subject <span class="kw">in</span> enumerate(subjects, start=1)}
+<span class="com"># {1: 'Python', 2: 'SQL', 3: 'Linux'}</span></pre>
+</section>
+
+<section id="dictconditions">
+<h2><span class="num">05</span> شرط‌ها در Dictionary Comprehension</h2>
+<h3>فیلترکردن جفت‌های کلید و مقدار</h3>
+<pre>scores = {
+    <span class="str">"Sara"</span>: 18,
+    <span class="str">"Ali"</span>: 12,
+    <span class="str">"Mina"</span>: 20,
+    <span class="str">"Reza"</span>: 9
+}
+
+passed = {
+    name: score
+    <span class="kw">for</span> name, score <span class="kw">in</span> scores.items()
+    <span class="kw">if</span> score >= 12
+}
+<span class="com"># {'Sara': 18, 'Ali': 12, 'Mina': 20}</span></pre>
+<h3>تغییر مقدار با if-else</h3>
+<pre>scores = {<span class="str">"Sara"</span>: 18, <span class="str">"Ali"</span>: 9, <span class="str">"Mina"</span>: 15}
+
+status = {
+    name: <span class="str">"Pass"</span> <span class="kw">if</span> score >= 12 <span class="kw">else</span> <span class="str">"Fail"</span>
+    <span class="kw">for</span> name, score <span class="kw">in</span> scores.items()
+}
+<span class="com"># {'Sara': 'Pass', 'Ali': 'Fail', 'Mina': 'Pass'}</span></pre>
+<h3>تبدیل هم‌زمان کلید و مقدار</h3>
+<pre>raw = {<span class="str">"  Python "</span>: 10, <span class="str">" SQL "</span>: 20}
+
+cleaned = {
+    key.strip().lower(): value * 2
+    <span class="kw">for</span> key, value <span class="kw">in</span> raw.items()
+}
+<span class="com"># {'python': 20, 'sql': 40}</span></pre>
+</section>
+
+<section id="nested">
+<h2><span class="num">06</span> Nested Comprehensions</h2>
+<p>گاهی iterable ما خودش شامل iterableهای دیگری است؛ مثلاً لیستی از لیست‌ها. در این شرایط می‌توان بیش از یک <code>for</code> نوشت.</p>
+<h3>مثال ۱: تخت‌کردن یک لیست دوبعدی (Flatten)</h3>
+<pre>matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+
+flat = [number <span class="kw">for</span> row <span class="kw">in</span> matrix
+        <span class="kw">for</span> number <span class="kw">in</span> row]
+<span class="com"># [1, 2, 3, 4, 5, 6, 7, 8, 9]</span></pre>
+<p>ترتیب خواندن دقیقاً شبیه حلقه‌های تو در تو است:</p>
+<pre><span class="kw">for</span> row <span class="kw">in</span> matrix:
+    <span class="kw">for</span> number <span class="kw">in</span> row:
+        flat.append(number)</pre>
+<h3>مثال ۲: ساخت مختصات</h3>
+<pre>rows = [1, 2, 3]
+cols = [<span class="str">"A"</span>, <span class="str">"B"</span>]
+
+cells = [(row, col) <span class="kw">for</span> row <span class="kw">in</span> rows
+                       <span class="kw">for</span> col <span class="kw">in</span> cols]
+<span class="com"># [(1, 'A'), (1, 'B'), (2, 'A'), (2, 'B'), (3, 'A'), (3, 'B')]</span></pre>
+<h3>مثال ۳: Nested Dictionary Comprehension</h3>
+<pre>students = {
+    <span class="str">"class_A"</span>: {<span class="str">"Sara"</span>: 18, <span class="str">"Ali"</span>: 14},
+    <span class="str">"class_B"</span>: {<span class="str">"Mina"</span>: 20, <span class="str">"Reza"</span>: 11}
+}
+
+passed_students = {
+    class_name: {
+        student: score
+        <span class="kw">for</span> student, score <span class="kw">in</span> class_scores.items()
+        <span class="kw">if</span> score >= 12
+    }
+    <span class="kw">for</span> class_name, class_scores <span class="kw">in</span> students.items()
+}
+<span class="com"># {'class_A': {'Sara': 18, 'Ali': 14},</span>
+<span class="com">#  'class_B': {'Mina': 20}}</span></pre>
+<div class="callout warn"><strong>قانون خوانایی:</strong> اگر برای فهمیدن comprehension مجبور شدی چند بار از ابتدا تا انتها آن را دنبال کنی، احتمالاً یک حلقه‌ی معمولی یا تابع جداگانه انتخاب بهتری است. فشرده‌نویسی به‌تنهایی کیفیت کد نیست.</div>
+</section>
+
+<section id="patterns">
+<h2><span class="num">07</span> الگوهای کاربردی برای کار با داده</h2>
+<h3>۱. استخراج مقادیر از رکوردها</h3>
+<pre>orders = [
+    {<span class="str">"customer"</span>: <span class="str">"Sara"</span>, <span class="str">"total"</span>: 250},
+    {<span class="str">"customer"</span>: <span class="str">"Ali"</span>, <span class="str">"total"</span>: 90},
+    {<span class="str">"customer"</span>: <span class="str">"Mina"</span>, <span class="str">"total"</span>: 400}
+]
+
+high_value_customers = [
+    order[<span class="str">"customer"</span>]
+    <span class="kw">for</span> order <span class="kw">in</span> orders
+    <span class="kw">if</span> order[<span class="str">"total"</span>] >= 200
+]</pre>
+<h3>۲. گروه‌بندی ساده‌ی داده‌ها در یک دیکشنری</h3>
+<p>فرض کن هر رکورد شامل نام محصول و نام مشتری است. می‌خواهیم برای هر محصول مجموعه‌ی مشتریان را بسازیم. این کار با یک comprehension ساده به‌تنهایی همیشه بهترین انتخاب نیست؛ چون باید چند رکورد را تجمیع کنیم. حلقه‌ی معمولی معمولاً شفاف‌تر است:</p>
+<pre>orders = [
+    (<span class="str">"Sara"</span>, <span class="str">"P1"</span>),
+    (<span class="str">"Ali"</span>, <span class="str">"P2"</span>),
+    (<span class="str">"Mina"</span>, <span class="str">"P1"</span>),
+    (<span class="str">"Sara"</span>, <span class="str">"P2"</span>)
+]
+
+product_customers = {}
+<span class="kw">for</span> customer, product <span class="kw">in</span> orders:
+    product_customers.setdefault(product, set()).add(customer)</pre>
+<h3>۳. ساخت lookup dictionary</h3>
+<pre>users = [
+    {<span class="str">"id"</span>: 101, <span class="str">"name"</span>: <span class="str">"Sara"</span>},
+    {<span class="str">"id"</span>: 102, <span class="str">"name"</span>: <span class="str">"Ali"</span>}
+]
+
+users_by_id = {user[<span class="str">"id"</span>]: user
+               <span class="kw">for</span> user <span class="kw">in</span> users}
+<span class="com"># {101: {'id': 101, 'name': 'Sara'}, ...}</span></pre>
+<p>این الگو زمانی مفید است که بخواهیم رکوردی را با یک شناسه سریع‌تر پیدا کنیم؛ البته اگر شناسه‌ها تکراری باشند، رکورد آخر برنده می‌شود.</p>
+</section>
+
+<section id="pitfalls">
+<h2><span class="num">08</span> خطاها و دام‌های رایج</h2>
+<table>
+<tr><th>اشتباه</th><th>چرا مشکل دارد؟</th><th>راه درست</th></tr>
+<tr><td>قرار دادن if-else در انتهای عبارت برای فیلتر</td><td>جایگاه if-else انتخاب مقدار است، نه حذف عضو.</td><td>برای فیلتر از <code>... for x in data if condition</code> استفاده کن.</td></tr>
+<tr><td>فراموش‌کردن <code>.items()</code></td><td>حلقه روی دیکشنری به‌صورت پیش‌فرض فقط کلیدها را می‌دهد.</td><td>برای دریافت هر دو مقدار از <code>dict.items()</code> استفاده کن.</td></tr>
+<tr><td>تکراری‌بودن کلید خروجی</td><td>کلید قبلی با مقدار جدید بازنویسی می‌شود.</td><td>یکتایی کلیدها را بررسی کن یا از ساختار دیگری استفاده کن.</td></tr>
+<tr><td>نوشتن comprehension بسیار پیچیده</td><td>کد کوتاه اما سخت‌خوان می‌شود.</td><td>به حلقه‌ی معمولی یا تابع کمکی برگرد.</td></tr>
+<tr><td>تغییر لیست هنگام پیمایش همان لیست</td><td>ممکن است بعضی عناصر جا بیفتند یا رفتار غیرمنتظره شود.</td><td>برای ساخت خروجی فیلترشده از لیست جدید استفاده کن.</td></tr>
+</table>
+<h3>آیا comprehension همیشه سریع‌تر است؟</h3>
+<p>در بسیاری از موارد، list comprehension از حلقه‌ای که در هر دور <code>append()</code> می‌زند کمی سریع‌تر است؛ اما این تضمین همیشگی نیست و تفاوت به عملیات داخل عبارت و اندازه‌ی داده بستگی دارد. مهم‌تر از چند میکروثانیه، انتخاب ساختار درست و خوانایی کد است.</p>
+<div class="callout"><strong>نکته‌ی حافظه:</strong> List comprehension کل لیست خروجی را در حافظه می‌سازد. برای داده‌های بسیار بزرگ که قرار نیست همه‌ی نتایج هم‌زمان در حافظه باشند، generator expression با پرانتز می‌تواند مناسب‌تر باشد؛ مانند <code>(x * 2 for x in numbers)</code>. این یک generator است، نه list comprehension.</div>
+<h3>Scope متغیر حلقه</h3>
+<p>در Python 3، متغیر حلقه‌ی داخل list comprehension معمولاً به فضای نام بیرونی نشت نمی‌کند:</p>
+<pre>numbers = [1, 2, 3]
+squares = [n ** 2 <span class="kw">for</span> n <span class="kw">in</span> numbers]
+
+<span class="com"># n در اینجا به‌خاطر comprehension تعریف نشده است</span></pre>
+<p>با این حال، در comprehensionهای تو در تو نام‌گذاری واضح و بدون تداخل همچنان مهم است.</p>
+</section>
+
+<section id="reference">
+<h2><span class="num">09</span> خلاصه‌ی سریع و مقایسه‌ای</h2>
+<table>
+<tr><th>هدف</th><th>الگو</th></tr>
+<tr><td>ساخت لیست</td><td><code>[expr for x in data]</code></td></tr>
+<tr><td>فیلترکردن لیست</td><td><code>[x for x in data if condition]</code></td></tr>
+<tr><td>انتخاب مقدار با شرط</td><td><code>[A if condition else B for x in data]</code></td></tr>
+<tr><td>ساخت دیکشنری</td><td><code>{key: value for x in data}</code></td></tr>
+<tr><td>فیلتر دیکشنری</td><td><code>{k: v for k, v in d.items() if condition}</code></td></tr>
+<tr><td>تبدیل مقدار دیکشنری</td><td><code>{k: transform(v) for k, v in d.items()}</code></td></tr>
+<tr><td>حلقه‌های تو در تو</td><td><code>[expr for x in outer for y in x]</code></td></tr>
+</table>
+<div class="callout good"><strong>قاعده‌ی طلایی برای تشخیص جای if:</strong><br>
+اگر سؤال این است «کدام اعضا وارد خروجی شوند؟» → فیلتر، <code>if</code> بعد از <code>for</code>.<br>
+اگر سؤال این است «برای هر عضو چه مقداری تولید شود؟» → شرطی‌سازی، <code>if-else</code> قبل از <code>for</code>.</div>
+</section>
+
+<section id="practice">
+<h2><span class="num">10</span> تمرین‌های مفهومی و عملی</h2>
+<p class="muted">پیشنهاد: ابتدا بدون اجرای کد، خروجی را پیش‌بینی کن؛ سپس کد را اجرا و نتیجه را بررسی کن. تمرین‌ها از ساده به چالشی مرتب شده‌اند.</p>
+<details><summary>تمرین ۱ — تبدیل و فیلتر لیست</summary>
+<p>از لیست زیر یک لیست جدید بساز که فقط مربع اعداد زوج را داشته باشد.</p>
+<pre>numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]</pre>
+</details>
+<details><summary>تمرین ۲ — شرط if-else</summary>
+<p>یک لیست از عددها داری. برای هر عدد، اگر مثبت بود رشته‌ی <code>"Positive"</code> و در غیر این صورت رشته‌ی <code>"Non-positive"</code> تولید کن. تعداد اعضای خروجی باید با ورودی برابر باشد.</p>
+</details>
+<details><summary>تمرین ۳ — استخراج داده از دیکشنری‌ها</summary>
+<p>از لیست کاربران زیر، نام کسانی را استخراج کن که سن آن‌ها حداقل ۲۱ سال است.</p>
+<pre>users = [
+    {<span class="str">"name"</span>: <span class="str">"Sara"</span>, <span class="str">"age"</span>: 20},
+    {<span class="str">"name"</span>: <span class="str">"Ali"</span>, <span class="str">"age"</span>: 24},
+    {<span class="str">"name"</span>: <span class="str">"Mina"</span>, <span class="str">"age"</span>: 22},
+    {<span class="str">"name"</span>: <span class="str">"Reza"</span>, <span class="str">"age"</span>: 18}
+]</pre>
+</details>
+<details><summary>تمرین ۴ — Dictionary Comprehension</summary>
+<p>از دیکشنری قیمت‌ها، دیکشنری جدیدی بساز که فقط محصول‌های با قیمت بیشتر از ۱۰۰ را نگه دارد و قیمت هرکدام را ۱۵ درصد افزایش دهد.</p>
+<pre>prices = {<span class="str">"book"</span>: 80, <span class="str">"laptop"</span>: 900, <span class="str">"mouse"</span>: 50,
+          <span class="str">"monitor"</span>: 250}</pre>
+</details>
+<details><summary>تمرین ۵ — Nested Comprehension</summary>
+<p>لیست دوبعدی زیر را به یک لیست یک‌بعدی تبدیل کن؛ اما فقط اعداد بزرگ‌تر از ۵ را نگه دار.</p>
+<pre>matrix = [[1, 6, 3], [8, 2, 9], [4, 7, 5]]</pre>
+</details>
+<details><summary>تمرین ۶ — چالش داده‌ای</summary>
+<p>برای هر محصول، ارزش موجودی را محاسبه کن: <code>quantity * unit_price</code>. خروجی باید دیکشنری‌ای باشد که نام محصول کلید و ارزش موجودی مقدار آن است. سپس فقط محصول‌هایی را نگه دار که ارزش موجودی آن‌ها حداقل ۱۰۰۰ است.</p>
+<pre>inventory = {
+    <span class="str">"Laptop"</span>: (3, 500),
+    <span class="str">"Mouse"</span>: (20, 15),
+    <span class="str">"Monitor"</span>: (5, 250),
+    <span class="str">"Keyboard"</span>: (10, 40)
+}
+<span class="com"># هر tuple به شکل (quantity, unit_price) است.</span></pre>
+</details>
+</section>
+
+<footer>
+Python Learning Notes • List &amp; Dictionary Comprehensions<br>
+اصل حرفه‌ای: اول منطق درست، بعد کوتاه‌نویسی؛ نه برعکس.
+</footer>
+</div>
+</body>
+</html>
