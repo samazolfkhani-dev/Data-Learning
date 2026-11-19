@@ -1,0 +1,1583 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python String Manipulation</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.8;
+    background: #f4f6fa;
+    color: #263238;
+    margin: 0;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+main {
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+h2 {
+    color: #1d4ed8;
+    border-bottom: 2px solid #dbeafe;
+    padding-bottom: 10px;
+}
+
+h3 {
+    color: #334155;
+    margin-top: 25px;
+}
+
+p {
+    margin: 12px 0;
+}
+
+code {
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+pre {
+    background: #172033;
+    color: #e2e8f0;
+    padding: 18px;
+    border-radius: 9px;
+    overflow-x: auto;
+    line-height: 1.6;
+}
+
+pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 14px;
+}
+
+th, td {
+    border: 1px solid #dbe3ed;
+    padding: 11px;
+    text-align: left;
+}
+
+th {
+    background: #eaf1ff;
+    color: #1e3a8a;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.note {
+    background: #eff6ff;
+    border-left: 4px solid #3b82f6;
+    padding: 13px;
+    margin: 18px 0;
+    border-radius: 5px;
+}
+
+.warning {
+    background: #fff7ed;
+    border-left: 4px solid #f97316;
+    padding: 13px;
+    margin: 18px 0;
+    border-radius: 5px;
+}
+
+.exercise {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 18px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Python String Manipulation</h1>
+    <p>Beginner to Intermediate | Python Core Revision</p>
+    <p>Working with Text, Processing Data and Cleaning Strings</p>
+</header>
+
+<main>
+
+<!-- SECTION 1 -->
+
+<section>
+<h2>1. Introduction to Strings</h2>
+
+<p>
+A string is a sequence of characters used to represent textual data.
+In Python, strings are created using single quotes, double quotes,
+or triple quotes.
+</p>
+
+<pre><code>name = "Alice"
+message = 'Hello World'
+description = """Python is a programming language."""</code></pre>
+
+<h3>String Characteristics</h3>
+
+<ul>
+    <li>Strings are ordered sequences of characters.</li>
+    <li>Each character has an index.</li>
+    <li>Strings are immutable.</li>
+    <li>Strings support iteration.</li>
+    <li>Strings can contain letters, numbers, symbols and whitespace.</li>
+</ul>
+
+<h3>Checking String Type</h3>
+
+<pre><code>text = "Python"
+
+print(type(text))
+print(isinstance(text, str))</code></pre>
+
+<p>Output:</p>
+
+<pre><code>&lt;class 'str'&gt;
+True</code></pre>
+</section>
+
+<!-- SECTION 2 -->
+
+<section>
+<h2>2. String Indexing</h2>
+
+<p>
+Indexing allows us to access individual characters inside a string.
+Python uses zero-based indexing.
+</p>
+
+<pre><code>text = "PYTHON"
+
+print(text[0])   # P
+print(text[1])   # Y
+print(text[5])   # N</code></pre>
+
+<h3>Negative Indexing</h3>
+
+<p>
+Negative indexing starts counting from the end of the string.
+</p>
+
+<pre><code>text = "PYTHON"
+
+print(text[-1])  # N
+print(text[-2])  # O
+print(text[-6])  # P</code></pre>
+
+<table>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+<tr>
+<th>Character</th>
+<td>P</td>
+<td>Y</td>
+<td>T</td>
+<td>H</td>
+<td>O</td>
+<td>N</td>
+</tr>
+<tr>
+<th>Negative Index</th>
+<td>-6</td>
+<td>-5</td>
+<td>-4</td>
+<td>-3</td>
+<td>-2</td>
+<td>-1</td>
+</tr>
+</table>
+
+<div class="warning">
+<strong>Important:</strong> Accessing an index outside the valid range
+raises an IndexError.
+</div>
+
+<pre><code>text = "Python"
+
+print(text[10])  # IndexError</code></pre>
+</section>
+
+<!-- SECTION 3 -->
+
+<section>
+<h2>3. String Slicing</h2>
+
+<p>
+Slicing allows us to extract a portion of a string.
+</p>
+
+<h3>Syntax</h3>
+
+<pre><code>string[start : stop : step]</code></pre>
+
+<ul>
+    <li><strong>start:</strong> Starting index (included).</li>
+    <li><strong>stop:</strong> Ending index (excluded).</li>
+    <li><strong>step:</strong> Distance between selected characters.</li>
+</ul>
+
+<h3>Basic Examples</h3>
+
+<pre><code>text = "PYTHON"
+
+print(text[0:3])    # PYT
+print(text[2:5])    # THO
+print(text[:4])     # PYTH
+print(text[2:])     # THON
+print(text[:])      # PYTHON</code></pre>
+
+<h3>Using Step</h3>
+
+<pre><code>text = "PYTHON"
+
+print(text[::2])    # PTO
+print(text[1::2])   # YHN
+print(text[::-1])   # NOHTYP</code></pre>
+
+<h3>Negative Slicing</h3>
+
+<pre><code>text = "PYTHON"
+
+print(text[-4:-1])  # THO
+print(text[-3:])    # HON
+print(text[:-2])    # PYTH</code></pre>
+
+<div class="note">
+<strong>Remember:</strong> The stop index is never included.
+Also, slicing does not raise IndexError when the boundaries
+are outside the string length.
+</div>
+
+<h3>Practical Example</h3>
+
+<pre><code>email = "student@gmail.com"
+
+username = email[:email.index("@")]
+domain = email[email.index("@") + 1:]
+
+print(username)
+print(domain)</code></pre>
+
+<p>Output:</p>
+
+<pre><code>student
+gmail.com</code></pre>
+</section>
+
+<!-- SECTION 4 -->
+
+<section>
+<h2>4. String Immutability</h2>
+
+<p>
+Strings are immutable objects. This means that their characters
+cannot be modified directly after creation.
+</p>
+
+<pre><code>text = "Python"
+
+text[0] = "J"  # TypeError</code></pre>
+
+<p>
+However, we can create a new string using the original string.
+</p>
+
+<pre><code>text = "Python"
+
+text = "J" + text[1:]
+
+print(text)  # Jython</code></pre>
+
+<div class="note">
+<strong>Important:</strong> String methods usually return a new string.
+They do not modify the original string in place.
+</div>
+
+<pre><code>name = "alice"
+
+result = name.upper()
+
+print(name)    # alice
+print(result)  # ALICE</code></pre>
+</section>
+
+<!-- SECTION 5 -->
+
+<section>
+<h2>5. Changing String Case</h2>
+
+<p>Python provides several methods for changing character cases.</p>
+
+<table>
+<tr>
+<th>Method</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+<tr>
+<td>upper()</td>
+<td>Converts all characters to uppercase.</td>
+<td>"python".upper() → "PYTHON"</td>
+</tr>
+<tr>
+<td>lower()</td>
+<td>Converts all characters to lowercase.</td>
+<td>"PYTHON".lower() → "python"</td>
+</tr>
+<tr>
+<td>capitalize()</td>
+<td>Capitalizes the first character and lowercases the rest.</td>
+<td>"hello WORLD".capitalize() → "Hello world"</td>
+</tr>
+<tr>
+<td>title()</td>
+<td>Capitalizes the first character of each word.</td>
+<td>"hello world".title() → "Hello World"</td>
+</tr>
+<tr>
+<td>swapcase()</td>
+<td>Reverses uppercase and lowercase.</td>
+<td>"PyThOn".swapcase() → "pYtHoN"</td>
+</tr>
+<tr>
+<td>casefold()</td>
+<td>Performs stronger case normalization for comparisons.</td>
+<td>"HELLO".casefold() → "hello"</td>
+</tr>
+</table>
+
+<h3>Example: Case-Insensitive Comparison</h3>
+
+<pre><code>username1 = "Alice"
+username2 = "ALICE"
+
+print(username1.lower() == username2.lower())
+# True</code></pre>
+
+<div class="note">
+<strong>Practical Tip:</strong> Use casefold() when building
+more robust case-insensitive text comparisons, especially
+for international text.
+</div>
+</section>
+
+<!-- SECTION 6 -->
+
+<section>
+<h2>6. Removing Whitespace</h2>
+
+<p>
+Whitespace includes spaces, tabs and newline characters.
+Python provides methods to remove unwanted whitespace.
+</p>
+
+<table>
+<tr>
+<th>Method</th>
+<th>Function</th>
+</tr>
+<tr>
+<td>strip()</td>
+<td>Removes whitespace from both ends.</td>
+</tr>
+<tr>
+<td>lstrip()</td>
+<td>Removes whitespace from the left side.</td>
+</tr>
+<tr>
+<td>rstrip()</td>
+<td>Removes whitespace from the right side.</td>
+</tr>
+</table>
+
+<pre><code>text = "   Python Programming   "
+
+print(text.strip())
+print(text.lstrip())
+print(text.rstrip())</code></pre>
+
+<h3>Removing Specific Characters</h3>
+
+<pre><code>text = "###Python###"
+
+print(text.strip("#"))  # Python
+
+text = "www.example.com"
+
+print(text.strip("w."))</code></pre>
+
+<div class="warning">
+<strong>Important:</strong> strip(chars) does not remove an exact
+substring. It removes any matching characters from the beginning
+and end until a non-matching character is encountered.
+</div>
+
+<h3>Practical Data Cleaning</h3>
+
+<pre><code>raw_names = [
+    " Alice ",
+    "BOB  ",
+    "  Charlie",
+    "David"
+]
+
+clean_names = []
+
+for name in raw_names:
+    clean_names.append(name.strip().title())
+
+print(clean_names)</code></pre>
+
+<p>Output:</p>
+
+<pre><code>['Alice', 'Bob', 'Charlie', 'David']</code></pre>
+</section>
+
+<!-- SECTION 7 -->
+
+<section>
+<h2>7. Searching Inside Strings</h2>
+
+<p>
+Python provides different methods to search for substrings
+and count their occurrences.
+</p>
+
+<h3>find()</h3>
+
+<p>
+Returns the index of the first occurrence of a substring.
+Returns -1 if the substring is not found.
+</p>
+
+<pre><code>text = "Python Programming"
+
+print(text.find("Pro"))   # 7
+print(text.find("Java"))  # -1</code></pre>
+
+<h3>index()</h3>
+
+<p>
+Works like find(), but raises ValueError if the substring
+does not exist.
+</p>
+
+<pre><code>text = "Python Programming"
+
+print(text.index("Pro"))   # 7
+
+print(text.index("Java"))  # ValueError</code></pre>
+
+<h3>count()</h3>
+
+<p>Counts the number of occurrences of a substring.</p>
+
+<pre><code>text = "banana"
+
+print(text.count("a"))     # 3
+print(text.count("an"))    # 2
+print(text.count("xyz"))   # 0</code></pre>
+
+<h3>in Operator</h3>
+
+<p>Checks whether a substring exists inside another string.</p>
+
+<pre><code>text = "Python Programming"
+
+print("Python" in text)      # True
+print("Java" in text)        # False
+print("python" in text)      # False</code></pre>
+
+<h3>find() vs index() vs in</h3>
+
+<table>
+<tr>
+<th>Operation</th>
+<th>Result if not found</th>
+</tr>
+<tr>
+<td>find()</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>index()</td>
+<td>ValueError</td>
+</tr>
+<tr>
+<td>in</td>
+<td>False</td>
+</tr>
+</table>
+</section>
+
+<!-- SECTION 8 -->
+
+<section>
+<h2>8. Checking String Content</h2>
+
+<p>
+Python provides methods that check whether a string contains
+specific types of characters.
+</p>
+
+<table>
+<tr>
+<th>Method</th>
+<th>Returns True if...</th>
+</tr>
+<tr>
+<td>isalpha()</td>
+<td>All characters are alphabetic.</td>
+</tr>
+<tr>
+<td>isdigit()</td>
+<td>All characters are digits.</td>
+</tr>
+<tr>
+<td>isnumeric()</td>
+<td>All characters are numeric.</td>
+</tr>
+<tr>
+<td>isalnum()</td>
+<td>All characters are letters or numbers.</td>
+</tr>
+<tr>
+<td>isspace()</td>
+<td>All characters are whitespace.</td>
+</tr>
+<tr>
+<td>islower()</td>
+<td>All cased characters are lowercase.</td>
+</tr>
+<tr>
+<td>isupper()</td>
+<td>All cased characters are uppercase.</td>
+</tr>
+<tr>
+<td>istitle()</td>
+<td>The string follows title-case rules.</td>
+</tr>
+</table>
+
+<h3>Examples</h3>
+
+<pre><code>print("Python".isalpha())     # True
+print("12345".isdigit())      # True
+print("Python123".isalnum())  # True
+print("Hello World".isalpha())# False
+print("   ".isspace())        # True
+print("hello".islower())      # True
+print("HELLO".isupper())      # True</code></pre>
+
+<div class="warning">
+<strong>Important:</strong> These methods return False for an empty
+string. Also, isdigit(), isnumeric() and isdecimal() do not have
+exactly the same behavior for all Unicode numeric characters.
+</div>
+
+<h3>Practical Example: Validating a Numeric ID</h3>
+
+<pre><code>customer_id = "125903"
+
+if customer_id.isdigit():
+    print("Valid numeric ID")
+else:
+    print("Invalid ID")</code></pre>
+</section>
+
+<!-- SECTION 9 -->
+
+<section>
+<h2>9. Replacing Text</h2>
+
+<p>
+The replace() method creates a new string by replacing
+one substring with another.
+</p>
+
+<h3>Syntax</h3>
+
+<pre><code>string.replace(old, new, count)</code></pre>
+
+<ul>
+    <li><strong>old:</strong> Substring to replace.</li>
+    <li><strong>new:</strong> Replacement substring.</li>
+    <li><strong>count:</strong> Maximum number of replacements (optional).</li>
+</ul>
+
+<pre><code>text = "I like Java. Java is powerful."
+
+print(text.replace("Java", "Python"))
+
+print(text.replace("Java", "Python", 1))</code></pre>
+
+<p>Output:</p>
+
+<pre><code>I like Python. Python is powerful.
+I like Python. Java is powerful.</code></pre>
+
+<h3>Practical Example: Cleaning Data</h3>
+
+<pre><code>phone = "+98 912-345-6789"
+
+clean_phone = phone.replace(" ", "").replace("-", "")
+
+print(clean_phone)</code></pre>
+
+<p>Output:</p>
+
+<pre><code>+989123456789</code></pre>
+</section>
+
+<!-- SECTION 10 -->
+
+<section>
+<h2>10. Splitting Strings</h2>
+
+<p>
+The split() method divides a string into a list of substrings.
+</p>
+
+<h3>Syntax</h3>
+
+<pre><code>string.split(separator, maxsplit)</code></pre>
+
+<ul>
+    <li><strong>separator:</strong> Character or substring used to split.</li>
+    <li><strong>maxsplit:</strong> Maximum number of splits.</li>
+</ul>
+
+<h3>Basic Split</h3>
+
+<pre><code>text = "Python,Java,C++"
+
+languages = text.split(",")
+
+print(languages)</code></pre>
+
+<p>Output:</p>
+
+<pre><code>['Python', 'Java', 'C++']</code></pre>
+
+<h3>Using maxsplit</h3>
+
+<pre><code>text = "apple banana orange mango"
+
+print(text.split(" ", 2))</code></pre>
+
+<p>Output:</p>
+
+<pre><code>['apple', 'banana', 'orange mango']</code></pre>
+
+<h3>Split Without Separator</h3>
+
+<pre><code>text = "Python   is   powerful"
+
+print(text.split())</code></pre>
+
+<p>Output:</p>
+
+<pre><code>['Python', 'is', 'powerful']</code></pre>
+
+<div class="note">
+<strong>Important Difference:</strong>
+split() without an argument treats consecutive whitespace
+as one separator and ignores leading and trailing whitespace.
+split(" ") uses a literal space and may produce empty strings.
+</div>
+
+<pre><code>text = "Python   is   powerful"
+
+print(text.split())
+print(text.split(" "))</code></pre>
+</section>
+
+<!-- SECTION 11 -->
+
+<section>
+<h2>11. Joining Strings</h2>
+
+<p>
+The join() method combines elements of an iterable into one string.
+</p>
+
+<h3>Syntax</h3>
+
+<pre><code>separator.join(iterable)</code></pre>
+
+<pre><code>words = ["Python", "is", "powerful"]
+
+sentence = " ".join(words)
+
+print(sentence)</code></pre>
+
+<p>Output:</p>
+
+<pre><code>Python is powerful</code></pre>
+
+<h3>More Examples</h3>
+
+<pre><code>numbers = ["1", "2", "3", "4"]
+
+print("-".join(numbers))
+# 1-2-3-4
+
+print("".join(numbers))
+# 1234
+
+print(", ".join(numbers))
+# 1, 2, 3, 4</code></pre>
+
+<div class="warning">
+<strong>Important:</strong> All elements passed to join()
+must be strings. Otherwise, Python raises TypeError.
+</div>
+
+<pre><code>numbers = [10, 20, 30]
+
+result = "-".join(str(num) for num in numbers)
+
+print(result)  # 10-20-30</code></pre>
+</section>
+
+<!-- SECTION 12 -->
+
+<section>
+<h2>12. String Formatting</h2>
+
+<p>
+String formatting allows us to insert variables and expressions
+inside strings.
+</p>
+
+<h3>1. f-Strings (Recommended)</h3>
+
+<pre><code>name = "Alice"
+age = 22
+
+message = f"My name is {name} and I am {age} years old."
+
+print(message)</code></pre>
+
+<h3>Expressions Inside f-Strings</h3>
+
+<pre><code>price = 150
+quantity = 4
+
+print(f"Total: {price * quantity}")</code></pre>
+
+<h3>Formatting Decimal Numbers</h3>
+
+<pre><code>price = 125.6789
+
+print(f"{price:.2f}")</code></pre>
+
+<p>Output:</p>
+
+<pre><code>125.68</code></pre>
+
+<h3>Other Useful Formatting Options</h3>
+
+<pre><code>number = 1234567
+
+print(f"{number:,}")      # 1,234,567
+
+ratio = 0.8567
+
+print(f"{ratio:.1%}")     # 85.7%
+
+value = 42
+
+print(f"{value:05d}")     # 00042</code></pre>
+
+<h3>2. format() Method</h3>
+
+<pre><code>name = "Alice"
+age = 22
+
+message = "Name: {}, Age: {}".format(name, age)
+
+print(message)</code></pre>
+
+<h3>3. % Formatting</h3>
+
+<pre><code>name = "Alice"
+age = 22
+
+message = "Name: %s, Age: %d" % (name, age)
+
+print(message)</code></pre>
+
+<div class="note">
+<strong>Recommendation:</strong> Prefer f-strings in modern Python.
+They are readable, concise and support expressions.
+</div>
+</section>
+
+<!-- SECTION 13 -->
+
+<section>
+<h2>13. String Alignment and Padding</h2>
+
+<p>
+Python provides methods for controlling the width and alignment
+of strings.
+</p>
+
+<table>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>center(width)</td>
+<td>Centers the string.</td>
+</tr>
+<tr>
+<td>ljust(width)</td>
+<td>Aligns the string to the left.</td>
+</tr>
+<tr>
+<td>rjust(width)</td>
+<td>Aligns the string to the right.</td>
+</tr>
+<tr>
+<td>zfill(width)</td>
+<td>Pads the left side with zeros.</td>
+</tr>
+</table>
+
+<pre><code>text = "Python"
+
+print(text.center(12, "-"))
+print(text.ljust(12, "-"))
+print(text.rjust(12, "-"))
+print(text.zfill(10))</code></pre>
+
+<p>Output:</p>
+
+<pre><code>---Python---
+Python------
+------Python
+0000Python</code></pre>
+
+<h3>Practical Example: Report Formatting</h3>
+
+<pre><code>products = [
+    ("Laptop", 1200),
+    ("Mouse", 25),
+    ("Keyboard", 75)
+]
+
+print(f"{'Product':&lt;15}{'Price':&gt;10}")
+print("-" * 25)
+
+for name, price in products:
+    print(f"{name:&lt;15}{price:&gt;10}")</code></pre>
+</section>
+
+<!-- SECTION 14 -->
+
+<section>
+<h2>14. Startswith and Endswith</h2>
+
+<p>
+These methods check whether a string begins or ends with
+a specific substring.
+</p>
+
+<pre><code>filename = "report.csv"
+
+print(filename.startswith("report"))  # True
+print(filename.endswith(".csv"))      # True
+print(filename.endswith(".txt"))      # False</code></pre>
+
+<h3>Checking Multiple Suffixes</h3>
+
+<pre><code>filename = "photo.png"
+
+print(filename.endswith((".png", ".jpg", ".jpeg")))</code></pre>
+
+<p>Output:</p>
+
+<pre><code>True</code></pre>
+
+<h3>Practical Example: File Filtering</h3>
+
+<pre><code>files = [
+    "data.csv",
+    "image.png",
+    "report.xlsx",
+    "backup.csv",
+    "notes.txt"
+]
+
+csv_files = [
+    file for file in files
+    if file.endswith(".csv")
+]
+
+print(csv_files)</code></pre>
+
+<p>Output:</p>
+
+<pre><code>['data.csv', 'backup.csv']</code></pre>
+</section>
+
+<!-- SECTION 15 -->
+
+<section>
+<h2>15. Partition and Splitlines</h2>
+
+<h3>partition()</h3>
+
+<p>
+partition() splits a string into exactly three parts:
+the portion before the separator, the separator itself,
+and the portion after it.
+</p>
+
+<pre><code>email = "alice@gmail.com"
+
+result = email.partition("@")
+
+print(result)</code></pre>
+
+<p>Output:</p>
+
+<pre><code>('alice', '@', 'gmail.com')</code></pre>
+
+<p>
+Unlike split(), partition() returns a tuple containing
+exactly three elements.
+</p>
+
+<h3>splitlines()</h3>
+
+<p>
+Splits a string at line boundaries.
+</p>
+
+<pre><code>text = """Python
+SQL
+PostgreSQL
+Django"""
+
+lines = text.splitlines()
+
+print(lines)</code></pre>
+
+<p>Output:</p>
+
+<pre><code>['Python', 'SQL', 'PostgreSQL', 'Django']</code></pre>
+</section>
+
+<!-- SECTION 16 -->
+
+<section>
+<h2>16. Escape Characters and Raw Strings</h2>
+
+<p>
+Escape characters are special sequences used to represent
+characters that have special meanings.
+</p>
+
+<table>
+<tr>
+<th>Escape Character</th>
+<th>Meaning</th>
+</tr>
+<tr>
+<td>\n</td>
+<td>New line</td>
+</tr>
+<tr>
+<td>\t</td>
+<td>Tab</td>
+</tr>
+<tr>
+<td>\\</td>
+<td>Backslash</td>
+</tr>
+<tr>
+<td>\'</td>
+<td>Single quotation mark</td>
+</tr>
+<tr>
+<td>\"</td>
+<td>Double quotation mark</td>
+</tr>
+</table>
+
+<pre><code>text = "Hello\nWorld"
+
+print(text)</code></pre>
+
+<p>Output:</p>
+
+<pre><code>Hello
+World</code></pre>
+
+<h3>Raw Strings</h3>
+
+<p>
+A raw string treats backslashes as literal characters
+rather than interpreting most escape sequences.
+</p>
+
+<pre><code>path = r"C:\Users\Alice\Documents"
+
+print(path)</code></pre>
+
+<p>
+Raw strings are especially useful when working with
+Windows paths and regular expressions.
+</p>
+</section>
+
+<!-- SECTION 17 -->
+
+<section>
+<h2>17. Iterating Over Strings</h2>
+
+<p>
+Since strings are iterable, we can use loops to access
+their individual characters.
+</p>
+
+<pre><code>text = "Python"
+
+for char in text:
+    print(char)</code></pre>
+
+<h3>Using enumerate()</h3>
+
+<pre><code>text = "Python"
+
+for index, char in enumerate(text):
+    print(index, char)</code></pre>
+
+<h3>Counting Characters</h3>
+
+<pre><code>text = "programming"
+
+vowels = "aeiou"
+count = 0
+
+for char in text:
+    if char in vowels:
+        count += 1
+
+print(count)</code></pre>
+
+<p>Output:</p>
+
+<pre><code>3</code></pre>
+</section>
+
+<!-- SECTION 18 -->
+
+<section>
+<h2>18. Combining String Methods</h2>
+
+<p>
+In real-world applications, we often combine several string
+methods to clean, normalize and process textual data.
+</p>
+
+<h3>Example 1: Cleaning User Input</h3>
+
+<pre><code>raw_username = "   ALICE_123   "
+
+username = raw_username.strip().lower()
+
+print(username)</code></pre>
+
+<p>Output:</p>
+
+<pre><code>alice_123</code></pre>
+
+<h3>Example 2: Extracting Email Information</h3>
+
+<pre><code>email = "  Alice@Gmail.com  "
+
+email = email.strip().lower()
+
+username, domain = email.split("@")
+
+print(username)
+print(domain)</code></pre>
+
+<p>Output:</p>
+
+<pre><code>alice
+gmail.com</code></pre>
+
+<h3>Example 3: Processing CSV-like Text</h3>
+
+<pre><code>record = " 101 , Alice , 2500 "
+
+fields = record.split(",")
+
+clean_fields = [
+    field.strip()
+    for field in fields
+]
+
+print(clean_fields)</code></pre>
+
+<p>Output:</p>
+
+<pre><code>['101', 'Alice', '2500']</code></pre>
+
+<h3>Example 4: Counting Word Frequency</h3>
+
+<pre><code>text = "Python is great. Python is powerful."
+
+words = text.lower().replace(".", "").split()
+
+frequency = {}
+
+for word in words:
+    frequency[word] = frequency.get(word, 0) + 1
+
+print(frequency)</code></pre>
+
+<p>Output:</p>
+
+<pre><code>{
+    'python': 2,
+    'is': 2,
+    'great': 1,
+    'powerful': 1
+}</code></pre>
+</section>
+
+<!-- SECTION 19 -->
+
+<section>
+<h2>19. Important Concepts and Common Mistakes</h2>
+
+<h3>1. Strings Cannot Be Modified Directly</h3>
+
+<pre><code>text = "hello"
+
+# Incorrect
+text[0] = "H"
+
+# Correct
+text = "H" + text[1:]</code></pre>
+
+<h3>2. String Methods Return New Strings</h3>
+
+<pre><code>text = "python"
+
+text.upper()
+
+print(text)  # python</code></pre>
+
+<h3>3. split() Returns a List</h3>
+
+<pre><code>text = "Python SQL Django"
+
+result = text.split()
+
+print(type(result))  # &lt;class 'list'&gt;</code></pre>
+
+<h3>4. join() Requires String Elements</h3>
+
+<pre><code>numbers = [1, 2, 3]
+
+# Incorrect
+# "-".join(numbers)
+
+# Correct
+"-".join(map(str, numbers))</code></pre>
+
+<h3>5. Case-Sensitive Comparisons</h3>
+
+<pre><code>print("Python" == "python")  # False</code></pre>
+
+<h3>6. Indexing and Slicing Are Different</h3>
+
+<pre><code>text = "Python"
+
+print(text[20])    # IndexError
+print(text[2:20])  # thon</code></pre>
+</section>
+
+<!-- SECTION 20 -->
+
+<section>
+<h2>20. Quick Reference Table</h2>
+
+<table>
+<tr>
+<th>Method / Operation</th>
+<th>Purpose</th>
+</tr>
+<tr><td>len(s)</td><td>String length</td></tr>
+<tr><td>s.upper()</td><td>Uppercase</td></tr>
+<tr><td>s.lower()</td><td>Lowercase</td></tr>
+<tr><td>s.casefold()</td><td>Case normalization</td></tr>
+<tr><td>s.capitalize()</td><td>Capitalize first character</td></tr>
+<tr><td>s.title()</td><td>Capitalize each word</td></tr>
+<tr><td>s.strip()</td><td>Remove surrounding whitespace</td></tr>
+<tr><td>s.lstrip()</td><td>Remove left whitespace</td></tr>
+<tr><td>s.rstrip()</td><td>Remove right whitespace</td></tr>
+<tr><td>s.find(x)</td><td>Find substring</td></tr>
+<tr><td>s.index(x)</td><td>Find substring or raise error</td></tr>
+<tr><td>s.count(x)</td><td>Count occurrences</td></tr>
+<tr><td>s.replace(a,b)</td><td>Replace substring</td></tr>
+<tr><td>s.split()</td><td>Split into a list</td></tr>
+<tr><td>sep.join(iterable)</td><td>Combine strings</td></tr>
+<tr><td>s.startswith(x)</td><td>Check beginning</td></tr>
+<tr><td>s.endswith(x)</td><td>Check ending</td></tr>
+<tr><td>s.isalpha()</td><td>Check alphabetic characters</td></tr>
+<tr><td>s.isdigit()</td><td>Check digits</td></tr>
+<tr><td>s.isalnum()</td><td>Check letters and numbers</td></tr>
+<tr><td>s.isspace()</td><td>Check whitespace</td></tr>
+<tr><td>s.partition(x)</td><td>Split into three parts</td></tr>
+<tr><td>s.splitlines()</td><td>Split by lines</td></tr>
+<tr><td>s.center(n)</td><td>Center alignment</td></tr>
+<tr><td>s.zfill(n)</td><td>Zero padding</td></tr>
+</table>
+</section>
+
+<!-- SECTION 21 -->
+
+<section>
+<h2>21. Practice Challenges</h2>
+
+<p>
+Try to solve these exercises independently.
+The exercises gradually move from basic string operations
+to practical data-processing problems.
+</p>
+
+<div class="exercise">
+<h3>Exercise 1 — String Analyzer</h3>
+
+<p>Given the following string:</p>
+
+<pre><code>text = "Python Programming 2026"</code></pre>
+
+<p>Calculate and display:</p>
+
+<ol>
+<li>Total number of characters.</li>
+<li>Number of spaces.</li>
+<li>Number of alphabetic characters.</li>
+<li>Number of numeric characters.</li>
+<li>Number of uppercase and lowercase characters.</li>
+</ol>
+</div>
+
+<div class="exercise">
+<h3>Exercise 2 — Username Validator</h3>
+
+<p>
+Write a program that validates a username according to
+the following conditions:
+</p>
+
+<ul>
+<li>Length must be between 5 and 15 characters.</li>
+<li>Only letters, numbers and underscores are allowed.</li>
+<li>The username must not start with a number.</li>
+<li>Whitespace is not allowed.</li>
+</ul>
+
+<p>Example inputs:</p>
+
+<pre><code>"Alice_123"
+"12Alice"
+"ab"
+"John Smith"
+"User@2026"</code></pre>
+
+<p>Print whether each username is valid or invalid.</p>
+</div>
+
+<div class="exercise">
+<h3>Exercise 3 — Email Processing</h3>
+
+<p>Given:</p>
+
+<pre><code>emails = [
+    " Alice@Gmail.com ",
+    "BOB@yahoo.com",
+    "charlie@gmail.com ",
+    "invalid-email",
+    " David@Outlook.com "
+]</code></pre>
+
+<p>Perform the following operations:</p>
+
+<ol>
+<li>Remove unnecessary whitespace.</li>
+<li>Convert all emails to lowercase.</li>
+<li>Identify valid email entries containing exactly one @ symbol and non-empty parts before and after it.</li>
+<li>Extract usernames and domains.</li>
+<li>Count how many users belong to each domain.</li>
+</ol>
+</div>
+
+<div class="exercise">
+<h3>Exercise 4 — Word Frequency Analyzer</h3>
+
+<p>Given:</p>
+
+<pre><code>text = """
+Python is powerful.
+Python is easy to learn.
+Learning Python is useful.
+"""</code></pre>
+
+<p>Write a program that:</p>
+
+<ol>
+<li>Converts all words to lowercase.</li>
+<li>Removes punctuation.</li>
+<li>Splits the text into individual words.</li>
+<li>Counts the frequency of each word using a dictionary.</li>
+<li>Finds the most frequent word.</li>
+</ol>
+
+<p>Try solving this without importing external libraries.</p>
+</div>
+
+<div class="exercise">
+<h3>Exercise 5 — Log File Processing</h3>
+
+<p>Consider the following log records:</p>
+
+<pre><code>logs = [
+    "2026-11-17 INFO User logged in",
+    "2026-11-17 ERROR Database connection failed",
+    "2026-11-17 WARNING Low memory",
+    "2026-11-17 INFO Request completed",
+    "2026-11-17 ERROR Timeout occurred"
+]</code></pre>
+
+<p>Write a program that:</p>
+
+<ol>
+<li>Extracts the date from each record.</li>
+<li>Extracts the log level (INFO, ERROR, WARNING).</li>
+<li>Extracts the message.</li>
+<li>Counts the number of records for each log level.</li>
+<li>Stores all ERROR messages in a separate list.</li>
+</ol>
+</div>
+
+<div class="exercise">
+<h3>Exercise 6 — Text Normalization</h3>
+
+<p>Given:</p>
+
+<pre><code>names = [
+    "  ALICE SMITH ",
+    "bob jones",
+    "CHARLIE BROWN  ",
+    "  David Miller"
+]</code></pre>
+
+<p>
+Normalize the names so that:
+</p>
+
+<ul>
+<li>Unnecessary whitespace is removed.</li>
+<li>Each name follows title case.</li>
+<li>Multiple spaces between words are reduced to one.</li>
+</ul>
+</div>
+
+<div class="exercise">
+<h3>Exercise 7 — Find Common Words</h3>
+
+<p>Given two sentences:</p>
+
+<pre><code>sentence1 = "Python is powerful and easy"
+sentence2 = "SQL is powerful and useful"</code></pre>
+
+<p>
+Find:
+</p>
+
+<ol>
+<li>Words appearing in both sentences.</li>
+<li>Words appearing only in the first sentence.</li>
+<li>Words appearing only in the second sentence.</li>
+<li>The total number of unique words across both sentences.</li>
+</ol>
+
+<p>Hint: Combine string methods with sets.</p>
+</div>
+
+<div class="exercise">
+<h3>Exercise 8 — Mini Data Cleaning Engine</h3>
+
+<p>Consider the following raw customer records:</p>
+
+<pre><code>records = [
+    " C001 , Alice Smith , ALICE@GMAIL.COM , 25 ",
+    "C002,Bob Jones,bob@yahoo.com,30",
+    " C003 , CHARLIE BROWN , charlie@gmail.com , 22 ",
+    "C004, David Miller , INVALID_EMAIL , 28"
+]</code></pre>
+
+<p>Build a program that:</p>
+
+<ol>
+<li>Splits each record into fields.</li>
+<li>Removes unnecessary whitespace.</li>
+<li>Normalizes customer names.</li>
+<li>Converts emails to lowercase.</li>
+<li>Validates email structure.</li>
+<li>Converts age values into integers.</li>
+<li>Stores valid customer records in a list of dictionaries.</li>
+<li>Stores invalid records separately.</li>
+</ol>
+
+<p>
+Expected structure for valid records:
+</p>
+
+<pre><code>[
+    {
+        "customer_id": "C001",
+        "name": "Alice Smith",
+        "email": "alice@gmail.com",
+        "age": 25
+    }
+]</code></pre>
+</div>
+
+<div class="exercise">
+<h3>Exercise 9 — Mini Search Engine</h3>
+
+<p>Given:</p>
+
+<pre><code>products = [
+    "Dell Laptop 16GB RAM",
+    "HP Laptop 8GB RAM",
+    "Logitech Wireless Mouse",
+    "Mechanical Gaming Keyboard",
+    "Dell Monitor 27 Inch"
+]</code></pre>
+
+<p>Build a simple search engine that:</p>
+
+<ol>
+<li>Receives a search keyword from the user.</li>
+<li>Searches all product names without case sensitivity.</li>
+<li>Returns products containing the keyword.</li>
+<li>Allows multiple keywords separated by spaces.</li>
+<li>Returns products containing all the entered keywords.</li>
+</ol>
+</div>
+
+<div class="exercise">
+<h3>Exercise 10 — Mini Text Processing Engine</h3>
+
+<p>
+Build a function called <code>analyze_text(text)</code>
+that receives a text and returns a dictionary containing:
+</p>
+
+<ul>
+<li>Total character count.</li>
+<li>Total word count.</li>
+<li>Number of unique words.</li>
+<li>Number of vowels.</li>
+<li>Number of digits.</li>
+<li>Number of uppercase characters.</li>
+<li>Number of lowercase characters.</li>
+<li>Most frequent word.</li>
+<li>Average word length.</li>
+</ul>
+
+<p>
+Additional requirements:
+</p>
+
+<ol>
+<li>Ignore punctuation when counting words.</li>
+<li>Make word frequency case-insensitive.</li>
+<li>Ignore unnecessary whitespace.</li>
+<li>Handle empty strings safely.</li>
+<li>Use dictionaries where appropriate.</li>
+</ol>
+</div>
+
+</section>
+
+<footer>
+    <p>Python Core Revision — String Manipulation</p>
+    <p>Practice. Understand. Build.</p>
+</footer>
+
+</main>
+</body>
+</html>
