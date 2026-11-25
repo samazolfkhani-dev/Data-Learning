@@ -1,0 +1,7 @@
+2026-11-20 10:15:22 INFO user_101 logged in
+2026-11-20 10:16:10 ERROR database connection failed
+2026-11-20 10:17:05 WARNING user_102 failed login
+2026-11-20 10:18:30 INFO user_101 downloaded file
+2026-11-20 10:19:12 ERROR timeout occurred
+2026-11-20 10:20:45 INFO user_103 logged in
+2026-11-20 10:21:00 WARNING disk usage high

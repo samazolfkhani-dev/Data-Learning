@@ -1,0 +1,9 @@
+user_101,login
+user_102,download
+user_101,upload
+user_103,login
+user_102,login
+user_101,download
+user_103,logout
+user_102,download
+user_101,login

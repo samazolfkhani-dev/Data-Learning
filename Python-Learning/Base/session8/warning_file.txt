@@ -1,0 +1,2 @@
+2026-11-20 10:17:05 WARNING user_102 failed login
+2026-11-20 10:21:00 WARNING disk usage high

@@ -1,0 +1,4 @@
+username,action_count
+user_101,4
+user_102,3
+user_103,2

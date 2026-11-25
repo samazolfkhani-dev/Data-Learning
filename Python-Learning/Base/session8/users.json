@@ -1,0 +1,28 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "name": "Ali",
+            "city": "Tehran",
+            "activities": ["login", "download", "login"]
+        },
+        {
+            "id": 2,
+            "name": "Sara",
+            "city": "Zanjan",
+            "activities": ["login", "upload", "download"]
+        },
+        {
+            "id": 3,
+            "name": "Reza",
+            "city": "Tehran",
+            "activities": ["login", "login", "upload", "download"]
+        },
+        {
+            "id": 4,
+            "name": "Mina",
+            "city": "Tabriz",
+            "activities": ["download", "upload"]
+        }
+    ]
+}

@@ -1,0 +1,9 @@
+customer_id,name,city
+101,Alice,Tehran
+102,Bob,Shiraz
+103,Charlie,Mashhad
+104,,Tabriz
+105,Diana,Tehran
+106,Bob,Shiraz
+107,Eva,
+108,Frank,Isfahan
