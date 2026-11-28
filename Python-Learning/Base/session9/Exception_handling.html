@@ -1,0 +1,1177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Exception Handling</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    color: #263445;
+    line-height: 1.8;
+    margin: 0;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+}
+
+h1 {
+    color: #173b67;
+    border-bottom: 3px solid #4c83c3;
+    padding-bottom: 15px;
+}
+
+h2 {
+    color: #24578a;
+    margin-top: 40px;
+    border-left: 4px solid #4c83c3;
+    padding-left: 12px;
+}
+
+h3 {
+    color: #326b9e;
+    margin-top: 25px;
+}
+
+p {
+    margin: 12px 0;
+}
+
+code {
+    background: #edf2f8;
+    color: #c0395a;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+pre {
+    background: #172435;
+    color: #e7edf5;
+    padding: 18px;
+    border-radius: 9px;
+    overflow-x: auto;
+    line-height: 1.6;
+}
+
+pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+}
+
+.note {
+    background: #eaf3ff;
+    border-left: 4px solid #4385cb;
+    padding: 14px;
+    margin: 20px 0;
+}
+
+.warning {
+    background: #fff4e5;
+    border-left: 4px solid #e5a03c;
+    padding: 14px;
+    margin: 20px 0;
+}
+
+.success {
+    background: #e9f7ef;
+    border-left: 4px solid #35a66b;
+    padding: 14px;
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th, td {
+    border: 1px solid #dce3ec;
+    padding: 11px;
+    text-align: left;
+}
+
+th {
+    background: #eaf1fa;
+}
+
+li {
+    margin: 7px 0;
+}
+
+.footer {
+    margin-top: 45px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+    color: #68798c;
+    text-align: center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Python Exception Handling</h1>
+
+<p>
+Exception Handling is a mechanism that allows a program
+to detect, handle, and recover from runtime errors without
+terminating unexpectedly.
+</p>
+
+<div class="note">
+<strong>Main Idea:</strong>
+A good program should not crash just because it receives
+unexpected input or encounters an unexpected situation.
+</div>
+
+<!-- SECTION 1 -->
+
+<h2>1. Errors vs Exceptions</h2>
+
+<p>
+An error is a problem in a program that prevents it from
+working correctly. In Python, we commonly distinguish
+between Syntax Errors and Exceptions.
+</p>
+
+<h3>1.1 Syntax Errors</h3>
+
+<p>
+Syntax errors occur when Python cannot understand the
+structure of the code.
+</p>
+
+<pre><code>if 10 > 5
+    print("Correct")</code></pre>
+
+<p>Output:</p>
+
+<pre><code>SyntaxError: expected ':'</code></pre>
+
+<h3>1.2 Exceptions</h3>
+
+<p>
+Exceptions occur during program execution, even when
+the syntax is completely correct.
+</p>
+
+<pre><code>number = 10
+result = number / 0
+
+print(result)</code></pre>
+
+<p>Output:</p>
+
+<pre><code>ZeroDivisionError: division by zero</code></pre>
+
+<div class="note">
+<strong>Remember:</strong>
+SyntaxError is related to invalid code structure.
+Exceptions generally occur while executing valid code.
+</div>
+
+<!-- SECTION 2 -->
+
+<h2>2. Common Built-in Exceptions</h2>
+
+<p>
+Python provides many built-in exception classes.
+Each one represents a particular type of problem.
+</p>
+
+<table>
+<tr>
+<th>Exception</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+
+<tr>
+<td>ZeroDivisionError</td>
+<td>Dividing by zero</td>
+<td>10 / 0</td>
+</tr>
+
+<tr>
+<td>ValueError</td>
+<td>Correct type, invalid value</td>
+<td>int("hello")</td>
+</tr>
+
+<tr>
+<td>TypeError</td>
+<td>Invalid operation between types</td>
+<td>"5" + 10</td>
+</tr>
+
+<tr>
+<td>IndexError</td>
+<td>Index does not exist</td>
+<td>[1,2][5]</td>
+</tr>
+
+<tr>
+<td>KeyError</td>
+<td>Dictionary key does not exist</td>
+<td>{"a":1}["b"]</td>
+</tr>
+
+<tr>
+<td>NameError</td>
+<td>Undefined variable</td>
+<td>print(x)</td>
+</tr>
+
+<tr>
+<td>AttributeError</td>
+<td>Attribute does not exist</td>
+<td>"hello".append(1)</td>
+</tr>
+
+<tr>
+<td>FileNotFoundError</td>
+<td>File does not exist</td>
+<td>open("missing.txt")</td>
+</tr>
+
+<tr>
+<td>ImportError</td>
+<td>Import operation fails</td>
+<td>from math import unknown</td>
+</tr>
+
+<tr>
+<td>ModuleNotFoundError</td>
+<td>Module cannot be found</td>
+<td>import unknown_module</td>
+</tr>
+
+<tr>
+<td>OverflowError</td>
+<td>Numeric result exceeds a supported range</td>
+<td>math.exp(1000)</td>
+</tr>
+
+<tr>
+<td>MemoryError</td>
+<td>Insufficient memory</td>
+<td>Extremely large allocation</td>
+</tr>
+
+<tr>
+<td>AssertionError</td>
+<td>Assertion condition is false</td>
+<td>assert 2 > 5</td>
+</tr>
+
+</table>
+
+<!-- SECTION 3 -->
+
+<h2>3. The try and except Statements</h2>
+
+<p>
+The <code>try</code> block contains code that might raise
+an exception.
+The <code>except</code> block handles the exception.
+</p>
+
+<h3>Basic Syntax</h3>
+
+<pre><code>try:
+    # Risky code
+    statement
+
+except ExceptionType:
+    # Handle the exception
+    statement</code></pre>
+
+<h3>Example</h3>
+
+<pre><code>try:
+    number = int(input("Enter a number: "))
+    result = 100 / number
+    print(result)
+
+except ZeroDivisionError:
+    print("You cannot divide by zero.")
+
+except ValueError:
+    print("Please enter a valid integer.")</code></pre>
+
+<div class="success">
+<strong>Important:</strong>
+If an exception occurs inside the try block,
+Python immediately stops executing the remaining
+statements in that try block and searches for
+a matching except block.
+</div>
+
+<h3>What happens if no exception occurs?</h3>
+
+<pre><code>try:
+    number = int("25")
+    print(number)
+
+except ValueError:
+    print("Invalid input")</code></pre>
+
+<p>
+The except block is skipped because no exception occurs.
+</p>
+
+<!-- SECTION 4 -->
+
+<h2>4. Handling Multiple Exceptions</h2>
+
+<p>
+You can handle different exceptions separately
+or group them together.
+</p>
+
+<h3>4.1 Separate except Blocks</h3>
+
+<pre><code>try:
+    number = int(input("Enter number: "))
+    result = 100 / number
+
+except ValueError:
+    print("Invalid number!")
+
+except ZeroDivisionError:
+    print("Cannot divide by zero!")</code></pre>
+
+<h3>4.2 Grouping Exceptions</h3>
+
+<p>
+If multiple exceptions require the same handling,
+you can use a tuple.
+</p>
+
+<pre><code>try:
+    number = int(input("Enter number: "))
+    result = 100 / number
+
+except (ValueError, ZeroDivisionError):
+    print("Something went wrong!")</code></pre>
+
+<h3>4.3 Catching General Exceptions</h3>
+
+<pre><code>try:
+    result = 10 / 0
+
+except Exception as error:
+    print("Error:", error)</code></pre>
+
+<p>
+The <code>as error</code> syntax stores the exception
+object in a variable so you can inspect its message.
+</p>
+
+<div class="warning">
+<strong>Warning:</strong>
+Avoid using a general except block when you can handle
+specific exceptions. Broad exception handling may hide
+programming bugs and unexpected problems.
+</div>
+
+<h3>Exception order matters!</h3>
+
+<pre><code>try:
+    number = int("hello")
+
+except Exception:
+    print("General error")
+
+except ValueError:
+    print("Invalid value")</code></pre>
+
+<p>
+The ValueError block will never execute here because
+Exception is a parent class that also catches ValueError.
+</p>
+
+<div class="note">
+<strong>Rule:</strong>
+Write more specific exceptions first and more general
+exceptions later.
+</div>
+
+<!-- SECTION 5 -->
+
+<h2>5. The else Block</h2>
+
+<p>
+The <code>else</code> block executes only when the try
+block completes without raising an exception.
+</p>
+
+<pre><code>try:
+    number = int(input("Enter number: "))
+
+except ValueError:
+    print("Invalid input!")
+
+else:
+    print("Valid number:", number)
+    print("Processing completed.")</code></pre>
+
+<p>
+Why use else?
+</p>
+
+<ul>
+<li>Keeps successful operations separate from error handling.</li>
+<li>Makes code easier to read.</li>
+<li>Prevents exceptions in the success-handling code
+from being accidentally caught by the preceding except blocks.</li>
+</ul>
+
+<!-- SECTION 6 -->
+
+<h2>6. The finally Block</h2>
+
+<p>
+The <code>finally</code> block executes whether an
+exception occurs or not, including when an exception
+is not handled.
+</p>
+
+<pre><code>try:
+    file = open("data.txt", "r")
+    content = file.read()
+
+except FileNotFoundError:
+    print("File not found!")
+
+finally:
+    print("Operation finished.")</code></pre>
+
+<h3>When is finally useful?</h3>
+
+<ul>
+<li>Closing files.</li>
+<li>Releasing resources.</li>
+<li>Closing database connections.</li>
+<li>Cleaning up temporary resources.</li>
+</ul>
+
+<div class="warning">
+<strong>Note:</strong>
+finally is normally executed even if the program exits
+the try block through return or an unhandled exception.
+However, it is not guaranteed under abrupt process
+termination, such as os._exit().
+</div>
+
+<!-- SECTION 7 -->
+
+<h2>7. Combining try, except, else and finally</h2>
+
+<p>
+All four blocks can be used together.
+</p>
+
+<pre><code>try:
+    number = int(input("Enter a number: "))
+    result = 100 / number
+
+except ValueError:
+    print("Invalid input!")
+
+except ZeroDivisionError:
+    print("Division by zero!")
+
+else:
+    print("Result:", result)
+
+finally:
+    print("Program finished.")</code></pre>
+
+<h3>Execution Flow</h3>
+
+<table>
+<tr>
+<th>Block</th>
+<th>When does it execute?</th>
+</tr>
+
+<tr>
+<td>try</td>
+<td>Always starts first.</td>
+</tr>
+
+<tr>
+<td>except</td>
+<td>Only if a matching exception occurs.</td>
+</tr>
+
+<tr>
+<td>else</td>
+<td>Only if try completes without an exception.</td>
+</tr>
+
+<tr>
+<td>finally</td>
+<td>Normally executes regardless of the outcome.</td>
+</tr>
+</table>
+
+<div class="note">
+<strong>Execution Order:</strong>
+<br>
+try → except (if needed) → else (if successful) → finally
+</div>
+
+<!-- SECTION 8 -->
+
+<h2>8. Exception Hierarchy</h2>
+
+<p>
+Python exceptions are organized into a class hierarchy.
+Most built-in exceptions inherit from the BaseException
+class, directly or indirectly.
+</p>
+
+<pre><code>BaseException
+│
+├── SystemExit
+├── KeyboardInterrupt
+├── GeneratorExit
+│
+└── Exception
+    │
+    ├── ArithmeticError
+    │   ├── ZeroDivisionError
+    │   ├── OverflowError
+    │   └── FloatingPointError
+    │
+    ├── LookupError
+    │   ├── IndexError
+    │   └── KeyError
+    │
+    ├── ValueError
+    ├── TypeError
+    ├── NameError
+    ├── OSError
+    │   ├── FileNotFoundError
+    │   └── PermissionError
+    │
+    └── RuntimeError</code></pre>
+
+<div class="warning">
+<strong>Important:</strong>
+Do not normally catch BaseException.
+It also catches special exceptions such as KeyboardInterrupt
+and SystemExit, which are generally intended to interrupt
+normal program execution.
+</div>
+
+<!-- SECTION 9 -->
+
+<h2>9. Raising Exceptions (raise)</h2>
+
+<p>
+The <code>raise</code> keyword allows you to manually
+raise an exception when a condition is not satisfied.
+</p>
+
+<h3>Example 1: Invalid Age</h3>
+
+<pre><code>age = -5
+
+if age < 0:
+    raise ValueError("Age cannot be negative.")</code></pre>
+
+<h3>Example 2: Validating a Function</h3>
+
+<pre><code>def calculate_average(numbers):
+
+    if not numbers:
+        raise ValueError("List cannot be empty.")
+
+    return sum(numbers) / len(numbers)
+
+
+print(calculate_average([10, 20, 30]))
+print(calculate_average([]))</code></pre>
+
+<h3>Re-raising an Exception</h3>
+
+<p>
+You can use raise without an argument inside an except
+block to raise the currently handled exception again.
+</p>
+
+<pre><code>try:
+    number = int("hello")
+
+except ValueError:
+    print("Logging the error...")
+    raise</code></pre>
+
+<div class="note">
+<strong>Difference:</strong>
+<br>
+except handles an exception.
+<br>
+raise creates or re-raises an exception.
+</div>
+
+<!-- SECTION 10 -->
+
+<h2>10. Custom Exceptions</h2>
+
+<p>
+Sometimes built-in exceptions are not descriptive enough.
+You can create your own exception classes by inheriting
+from Exception.
+</p>
+
+<h3>Basic Structure</h3>
+
+<pre><code>class CustomError(Exception):
+    pass</code></pre>
+
+<h3>Example: Insufficient Balance</h3>
+
+<pre><code>class InsufficientBalanceError(Exception):
+    pass
+
+
+def withdraw(balance, amount):
+
+    if amount > balance:
+        raise InsufficientBalanceError(
+            "Not enough money!"
+        )
+
+    return balance - amount
+
+
+try:
+    new_balance = withdraw(100, 150)
+    print(new_balance)
+
+except InsufficientBalanceError as error:
+    print(error)</code></pre>
+
+<h3>Custom Exception with Additional Information</h3>
+
+<pre><code>class InvalidAgeError(Exception):
+
+    def __init__(self, age):
+        self.age = age
+
+        super().__init__(
+            f"Invalid age: {age}"
+        )
+
+
+def register(age):
+
+    if age < 18:
+        raise InvalidAgeError(age)
+
+    return "Registration successful"
+
+
+try:
+    print(register(15))
+
+except InvalidAgeError as error:
+    print(error)
+    print("Rejected age:", error.age)</code></pre>
+
+<div class="success">
+<strong>Best Practice:</strong>
+Use custom exceptions when your application has
+specific business rules, such as invalid transactions,
+insufficient inventory, or unauthorized operations.
+</div>
+
+<!-- SECTION 11 -->
+
+<h2>11. Exception Chaining</h2>
+
+<p>
+Exception chaining allows you to raise a new exception
+while preserving the original exception as its cause.
+</p>
+
+<h3>Using from</h3>
+
+<pre><code>try:
+    number = int("abc")
+
+except ValueError as error:
+    raise RuntimeError(
+        "Could not process the input."
+    ) from error</code></pre>
+
+<p>
+The original ValueError is preserved as the cause
+of the new RuntimeError.
+</p>
+
+<h3>Suppressing the Original Cause</h3>
+
+<pre><code>try:
+    number = int("abc")
+
+except ValueError:
+    raise RuntimeError(
+        "Invalid input"
+    ) from None</code></pre>
+
+<p>
+Using <code>from None</code> suppresses the display
+of the original exception context.
+</p>
+
+<!-- SECTION 12 -->
+
+<h2>12. Assertions</h2>
+
+<p>
+Assertions are used to check assumptions during development.
+If the condition is false, Python raises AssertionError.
+</p>
+
+<h3>Syntax</h3>
+
+<pre><code>assert condition, "Optional error message"</code></pre>
+
+<h3>Example</h3>
+
+<pre><code>age = 20
+
+assert age >= 18, "Age must be at least 18"
+
+print("Access granted")</code></pre>
+
+<p>
+If the condition is false:
+</p>
+
+<pre><code>age = 15
+
+assert age >= 18, "Age must be at least 18"</code></pre>
+
+<p>Output:</p>
+
+<pre><code>AssertionError: Age must be at least 18</code></pre>
+
+<div class="warning">
+<strong>Very Important:</strong>
+Assertions can be disabled when Python runs with optimization
+(using the -O option). Never use assert for essential input
+validation or security checks. Use raise ValueError or another
+appropriate exception instead.
+</div>
+
+<!-- SECTION 13 -->
+
+<h2>13. Nested Exception Handling</h2>
+
+<p>
+A try block can be placed inside another try block.
+This is useful when different operations require
+different error-handling strategies.
+</p>
+
+<pre><code>try:
+
+    file = open("data.txt", "r")
+
+    try:
+        number = int(file.read())
+
+    except ValueError:
+        print("File does not contain a valid number.")
+
+    finally:
+        file.close()
+
+except FileNotFoundError:
+    print("File does not exist.")</code></pre>
+
+<p>
+The inner try handles invalid file content,
+while the outer try handles file-opening errors.
+</p>
+
+<!-- SECTION 14 -->
+
+<h2>14. Exception Handling with Files</h2>
+
+<p>
+File operations can fail for several reasons:
+</p>
+
+<ul>
+<li>The file does not exist.</li>
+<li>The program does not have permission.</li>
+<li>The file cannot be decoded.</li>
+<li>The disk or operating system reports an error.</li>
+</ul>
+
+<h3>Example: Reading a File</h3>
+
+<pre><code>try:
+    with open("customers.txt", "r", encoding="utf-8") as file:
+        data = file.read()
+
+except FileNotFoundError:
+    print("File not found!")
+
+except PermissionError:
+    print("Permission denied!")
+
+except UnicodeDecodeError:
+    print("Invalid file encoding!")
+
+else:
+    print(data)</code></pre>
+
+<div class="note">
+<strong>Remember:</strong>
+The with statement automatically closes a file when
+the block exits, even if an exception occurs.
+You do not need finally just to close a file opened with with.
+</div>
+
+<!-- SECTION 15 -->
+
+<h2>15. Exception Handling in Data Processing</h2>
+
+<p>
+Exception handling is especially important when working
+with real-world datasets because data may contain
+missing values, invalid formats, or unexpected types.
+</p>
+
+<h3>Example: Processing Customer Data</h3>
+
+<pre><code>customers = [
+    {"id": 1, "age": "25"},
+    {"id": 2, "age": "unknown"},
+    {"id": 3, "age": "30"},
+    {"id": 4, "age": None},
+    {"id": 5, "age": "22"}
+]
+
+valid_customers = []
+invalid_customers = []
+
+for customer in customers:
+
+    try:
+        age = int(customer["age"])
+
+        if age < 0:
+            raise ValueError("Negative age")
+
+        valid_customers.append({
+            "id": customer["id"],
+            "age": age
+        })
+
+    except (ValueError, TypeError) as error:
+
+        invalid_customers.append({
+            "id": customer["id"],
+            "error": str(error)
+        })
+
+print("Valid:", valid_customers)
+print("Invalid:", invalid_customers)</code></pre>
+
+<p>
+This example separates valid records from invalid records
+instead of stopping the entire processing operation.
+</p>
+
+<h3>Example: Safe Dictionary Access</h3>
+
+<pre><code>customer = {
+    "name": "Ali",
+    "age": 25
+}
+
+try:
+    email = customer["email"]
+
+except KeyError:
+    email = "Not provided"
+
+print(email)</code></pre>
+
+<p>
+For optional dictionary keys, using get() is often simpler:
+</p>
+
+<pre><code>email = customer.get("email", "Not provided")</code></pre>
+
+<div class="note">
+<strong>Important:</strong>
+Not every potential problem needs exception handling.
+Prefer normal checks when they are simple and clear.
+For example, dict.get() is usually better than catching
+KeyError for an optional key.
+</div>
+
+<!-- SECTION 16 -->
+
+<h2>16. Best Practices</h2>
+
+<h3>1. Catch Specific Exceptions</h3>
+
+<pre><code># Good
+try:
+    age = int("abc")
+
+except ValueError:
+    print("Invalid age")</code></pre>
+
+<h3>2. Avoid Bare except</h3>
+
+<pre><code># Avoid
+try:
+    risky_operation()
+
+except:
+    pass</code></pre>
+
+<p>
+This hides errors and makes debugging difficult.
+</p>
+
+<h3>3. Do Not Use Exceptions for Normal Control Flow</h3>
+
+<pre><code># Better
+if key in dictionary:
+    value = dictionary[key]</code></pre>
+
+<h3>4. Do Not Ignore Exceptions Silently</h3>
+
+<pre><code># Avoid
+try:
+    process_data()
+
+except Exception:
+    pass</code></pre>
+
+<h3>5. Keep try Blocks Small</h3>
+
+<p>
+Only place operations that may fail and need the same
+handling strategy inside the try block.
+</p>
+
+<h3>6. Use Meaningful Error Messages</h3>
+
+<pre><code>raise ValueError(
+    "Quantity must be greater than zero."
+)</code></pre>
+
+<h3>7. Use Logging in Larger Applications</h3>
+
+<pre><code>import logging
+
+logging.basicConfig(level=logging.ERROR)
+
+try:
+    result = 10 / 0
+
+except ZeroDivisionError:
+    logging.exception("Calculation failed")</code></pre>
+
+<p>
+logging.exception() records the error and its traceback
+when called inside an except block.
+</p>
+
+<!-- SECTION 17 -->
+
+<h2>17. Important Differences</h2>
+
+<table>
+<tr>
+<th>Concept</th>
+<th>Purpose</th>
+</tr>
+
+<tr>
+<td>try</td>
+<td>Execute potentially risky code.</td>
+</tr>
+
+<tr>
+<td>except</td>
+<td>Handle an exception.</td>
+</tr>
+
+<tr>
+<td>else</td>
+<td>Execute when try succeeds.</td>
+</tr>
+
+<tr>
+<td>finally</td>
+<td>Perform cleanup regardless of outcome.</td>
+</tr>
+
+<tr>
+<td>raise</td>
+<td>Raise an exception manually.</td>
+</tr>
+
+<tr>
+<td>assert</td>
+<td>Check a development-time assumption.</td>
+</tr>
+
+<tr>
+<td>pass</td>
+<td>Do nothing; placeholder statement.</td>
+</tr>
+
+<tr>
+<td>logging</td>
+<td>Record application events and errors.</td>
+</tr>
+
+</table>
+
+<!-- SECTION 18 -->
+
+<h2>18. Common Mistakes</h2>
+
+<h3>Mistake 1: Incorrect Exception Order</h3>
+
+<pre><code># Incorrect order
+try:
+    int("abc")
+
+except Exception:
+    print("General")
+
+except ValueError:
+    print("Value error")</code></pre>
+
+<p>
+Fix: Put ValueError before Exception.
+</p>
+
+<h3>Mistake 2: Putting Everything Inside try</h3>
+
+<pre><code># Less readable
+try:
+    number = int(input())
+    result = number * 2
+    print(result)
+    save_to_database(result)
+
+except Exception:
+    print("Error")</code></pre>
+
+<p>
+Fix: Keep the try block focused on operations that
+can fail and require the same handling.
+</p>
+
+<h3>Mistake 3: Confusing ValueError and TypeError</h3>
+
+<pre><code>int("hello")   # ValueError
+"hello" + 10   # TypeError</code></pre>
+
+<p>
+ValueError: The type is acceptable, but the value is invalid.
+<br>
+TypeError: The operation is not supported for the given types.
+</p>
+
+<h3>Mistake 4: Thinking finally Always Means Success</h3>
+
+<p>
+finally runs during normal exception handling whether
+the operation succeeds or fails. It does not mean the
+operation was successful.
+</p>
+
+<!-- SECTION 19 -->
+
+<h2>19. Quick Revision Cheat Sheet</h2>
+
+<pre><code>try:
+    risky_operation()
+
+except ValueError as error:
+    print(error)
+
+except (TypeError, KeyError):
+    print("Invalid data")
+
+else:
+    print("Success")
+
+finally:
+    print("Cleanup")
+
+
+# Raise an exception
+raise ValueError("Invalid value")
+
+
+# Custom exception
+class MyError(Exception):
+    pass
+
+
+# Re-raise current exception
+raise
+
+
+# Assertion
+assert condition, "Message"
+
+
+# Exception chaining
+raise RuntimeError("Failed") from error</code></pre>
+
+<div class="success">
+<strong>Final Takeaway:</strong>
+Exception handling is not about preventing every error.
+It is about anticipating possible failures, responding
+appropriately, protecting program resources, and keeping
+the application reliable.
+</div>
+
+<div class="footer">
+Python Learning Series | Exception Handling
+<br>
+From Python Fundamentals to Real-World Data Processing
+</div>
+
+</div>
+</body>
+</html>
