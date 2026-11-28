@@ -1,0 +1,1157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python OOP - Complete Notes</title>
+
+<style>
+:root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #263247;
+    --muted: #64748b;
+    --primary: #635bdb;
+    --border: #e2e8f0;
+    --code: #172033;
+    --accent: #eae8ff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #25234f, #635bdb);
+    color: white;
+    padding: 55px 40px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #e0e0ff;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(255,255,255,.15);
+    padding: 5px 13px;
+    border-radius: 20px;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+.card {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 25px;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+h3 {
+    margin: 25px 0 10px;
+    color: #34345f;
+    font-size: 19px;
+}
+
+p {
+    margin: 10px 0;
+}
+
+ul, ol {
+    padding-left: 25px;
+    margin: 12px 0;
+}
+
+li {
+    margin: 5px 0;
+}
+
+code {
+    font-family: Consolas, monospace;
+    background: #eeedff;
+    color: #5148b9;
+    padding: 2px 6px;
+    border-radius: 5px;
+}
+
+pre {
+    background: var(--code);
+    color: #e5e7eb;
+    padding: 22px;
+    border-radius: 12px;
+    overflow-x: auto;
+    margin: 15px 0;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+}
+
+.note {
+    background: #f0efff;
+    border-left: 4px solid var(--primary);
+    padding: 15px 18px;
+    border-radius: 7px;
+    margin: 18px 0;
+}
+
+.warning {
+    background: #fff7e8;
+    border-left: 4px solid #e5a329;
+    padding: 15px 18px;
+    border-radius: 7px;
+    margin: 18px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: var(--accent);
+    color: #423a9b;
+}
+
+.toc a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.toc a:hover {
+    text-decoration: underline;
+}
+
+.toc li {
+    margin: 9px 0;
+}
+
+.footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+}
+
+@media(max-width: 650px) {
+    .container { padding: 12px; margin: 10px auto; }
+    .hero { padding: 35px 22px; }
+    .hero h1 { font-size: 28px; }
+    .card { padding: 20px; }
+    table { font-size: 13px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="hero">
+    <h1>Python Object-Oriented Programming</h1>
+    <p>Complete Learning Notes — From Fundamentals to Practical Design</p>
+    <span class="tag">Python Learning | Advanced Fundamentals</span>
+</header>
+
+<section class="card toc">
+    <h2>Table of Contents</h2>
+    <ol>
+        <li><a href="#intro">Introduction to OOP</a></li>
+        <li><a href="#classes">Classes and Objects</a></li>
+        <li><a href="#attributes">Attributes and Methods</a></li>
+        <li><a href="#encapsulation">Encapsulation</a></li>
+        <li><a href="#inheritance">Inheritance</a></li>
+        <li><a href="#polymorphism">Polymorphism</a></li>
+        <li><a href="#abstraction">Abstraction</a></li>
+        <li><a href="#special">Special Methods</a></li>
+        <li><a href="#composition">Composition</a></li>
+        <li><a href="#properties">Properties and Decorators</a></li>
+        <li><a href="#solid">SOLID Principles</a></li>
+        <li><a href="#project">Practical Project</a></li>
+    </ol>
+</section>
+
+<!-- PART 1 -->
+
+<section class="card" id="intro">
+<h2>1. Introduction to OOP</h2>
+
+<h3>What is OOP?</h3>
+
+<p>
+Object-Oriented Programming (OOP) is a programming paradigm
+that organizes software around objects rather than only
+functions and procedures.
+</p>
+
+<p>
+An object combines two important concepts:
+</p>
+
+<ul>
+<li><strong>Attributes:</strong> Data or properties of an object.</li>
+<li><strong>Methods:</strong> Functions that define object behavior.</li>
+</ul>
+
+<div class="note">
+<strong>Example:</strong>
+A Car object may have attributes such as brand, color and speed.
+Its methods may include start(), stop() and accelerate().
+</div>
+
+<h3>Procedural vs Object-Oriented Programming</h3>
+
+<table>
+<tr>
+<th>Procedural</th>
+<th>Object-Oriented</th>
+</tr>
+<tr>
+<td>Focuses on functions and procedures.</td>
+<td>Focuses on objects and their interactions.</td>
+</tr>
+<tr>
+<td>Data and behavior are often separate.</td>
+<td>Data and behavior can be organized together.</td>
+</tr>
+<tr>
+<td>Useful for straightforward scripts.</td>
+<td>Useful for organizing complex systems.</td>
+</tr>
+</table>
+
+</section>
+
+<!-- PART 2 -->
+
+<section class="card" id="classes">
+<h2>2. Classes and Objects</h2>
+
+<h3>What is a Class?</h3>
+
+<p>
+A class is a blueprint used to create objects.
+It defines the attributes and methods that its instances can have.
+</p>
+
+<pre><code>class Car:
+    pass</code></pre>
+
+<h3>Creating Objects</h3>
+
+<pre><code>class Car:
+    pass
+
+car1 = Car()
+car2 = Car()
+
+print(type(car1))</code></pre>
+
+<p>
+An object is an instance of a class.
+Each call to Car() normally creates a new object.
+</p>
+
+<h3>The __init__() Method</h3>
+
+<p>
+The __init__() method initializes an object after it has been created.
+It is automatically called during instance creation.
+</p>
+
+<pre><code>class Car:
+
+    def __init__(self, brand, color):
+        self.brand = brand
+        self.color = color
+
+car1 = Car("BMW", "Black")
+car2 = Car("Toyota", "White")
+
+print(car1.brand)
+print(car2.brand)</code></pre>
+
+<h3>Understanding self</h3>
+
+<p>
+self refers to the current instance.
+It allows instance methods to access and modify
+the attributes of that specific object.
+</p>
+
+<pre><code>class Student:
+
+    def __init__(self, name):
+        self.name = name
+
+    def introduce(self):
+        print(f"My name is {self.name}")
+
+student = Student("Sara")
+student.introduce()</code></pre>
+
+<div class="note">
+<strong>Important:</strong>
+self is a convention, not a reserved keyword.
+It is automatically passed when an instance method
+is called through an object.
+</div>
+
+<h3>__new__() vs __init__()</h3>
+
+<table>
+<tr><th>Method</th><th>Responsibility</th></tr>
+<tr><td>__new__()</td><td>Creates and returns a new instance.</td></tr>
+<tr><td>__init__()</td><td>Initializes the created instance.</td></tr>
+</table>
+
+</section>
+
+<!-- PART 3 -->
+
+<section class="card" id="attributes">
+<h2>3. Attributes and Methods</h2>
+
+<h3>Instance Attributes</h3>
+
+<p>
+Instance attributes belong to individual objects.
+Different instances can have different values.
+</p>
+
+<pre><code>class Student:
+
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+s1 = Student("Ali", 20)
+s2 = Student("Sara", 22)
+
+print(s1.name)
+print(s2.name)</code></pre>
+
+<h3>Class Attributes</h3>
+
+<p>
+Class attributes belong to the class itself
+and are shared through instances unless an instance
+attribute shadows them.
+</p>
+
+<pre><code>class Student:
+
+    university = "University of Zanjan"
+
+    def __init__(self, name):
+        self.name = name
+
+s1 = Student("Ali")
+s2 = Student("Sara")
+
+print(Student.university)
+print(s1.university)</code></pre>
+
+<h3>Instance Methods</h3>
+
+<p>
+Instance methods operate on an object and receive
+self as their first parameter.
+</p>
+
+<pre><code>class BankAccount:
+
+    def __init__(self, balance):
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance += amount
+
+    def show_balance(self):
+        return self.balance
+
+account = BankAccount(1000)
+account.deposit(500)
+
+print(account.show_balance())</code></pre>
+
+<h3>Class Methods</h3>
+
+<p>
+Class methods receive the class as their first parameter.
+They are defined using the @classmethod decorator.
+</p>
+
+<pre><code>class Student:
+
+    university = "Zanjan University"
+
+    @classmethod
+    def change_university(cls, name):
+        cls.university = name
+
+Student.change_university("Tehran University")</code></pre>
+
+<h3>Static Methods</h3>
+
+<p>
+Static methods do not receive self or cls automatically.
+They are useful for helper operations logically related to a class.
+</p>
+
+<pre><code>class Calculator:
+
+    @staticmethod
+    def add(a, b):
+        return a + b
+
+print(Calculator.add(10, 20))</code></pre>
+
+<table>
+<tr><th>Method</th><th>First Parameter</th><th>Decorator</th></tr>
+<tr><td>Instance</td><td>self</td><td>None</td></tr>
+<tr><td>Class</td><td>cls</td><td>@classmethod</td></tr>
+<tr><td>Static</td><td>None</td><td>@staticmethod</td></tr>
+</table>
+
+</section>
+
+<!-- PART 4 -->
+
+<section class="card" id="encapsulation">
+<h2>4. Encapsulation</h2>
+
+<p>
+Encapsulation means organizing data and behavior together
+while controlling how internal state is accessed or modified.
+</p>
+
+<h3>Public Attributes</h3>
+
+<pre><code>class User:
+
+    def __init__(self, username):
+        self.username = username
+
+user = User("sama")
+print(user.username)</code></pre>
+
+<h3>Protected Convention (_attribute)</h3>
+
+<p>
+A single leading underscore indicates that an attribute
+is intended for internal use.
+It is a convention, not strict access control.
+</p>
+
+<pre><code>class User:
+
+    def __init__(self):
+        self._status = "active"</code></pre>
+
+<h3>Name Mangling (__attribute)</h3>
+
+<p>
+A double leading underscore triggers name mangling.
+Python changes the internal attribute name to reduce
+accidental name conflicts in subclasses.
+</p>
+
+<pre><code>class BankAccount:
+
+    def __init__(self, balance):
+        self.__balance = balance
+
+    def get_balance(self):
+        return self.__balance
+
+account = BankAccount(5000)
+
+print(account.get_balance())</code></pre>
+
+<div class="warning">
+Double underscore does not provide true security.
+It mainly helps prevent accidental access and name collisions.
+</div>
+
+<h3>Why Encapsulation?</h3>
+
+<ul>
+<li>Protects object state from uncontrolled modification.</li>
+<li>Allows validation before changing values.</li>
+<li>Reduces coupling between components.</li>
+<li>Makes maintenance easier.</li>
+</ul>
+
+</section>
+
+<!-- PART 5 -->
+
+<section class="card" id="inheritance">
+<h2>5. Inheritance</h2>
+
+<p>
+Inheritance allows a class to reuse and extend
+the behavior and attributes of another class.
+</p>
+
+<ul>
+<li><strong>Parent Class:</strong> Base class.</li>
+<li><strong>Child Class:</strong> Derived class.</li>
+</ul>
+
+<h3>Basic Inheritance</h3>
+
+<pre><code>class Animal:
+
+    def eat(self):
+        print("Eating...")
+
+class Dog(Animal):
+
+    def bark(self):
+        print("Woof!")
+
+dog = Dog()
+
+dog.eat()
+dog.bark()</code></pre>
+
+<h3>Method Overriding</h3>
+
+<p>
+A child class can provide its own implementation
+of a method inherited from its parent.
+</p>
+
+<pre><code>class Animal:
+
+    def sound(self):
+        print("Some sound")
+
+class Dog(Animal):
+
+    def sound(self):
+        print("Woof!")
+
+dog = Dog()
+dog.sound()</code></pre>
+
+<h3>super()</h3>
+
+<p>
+super() provides access to methods according to
+the method resolution order (MRO).
+It is commonly used to call parent implementations.
+</p>
+
+<pre><code>class Person:
+
+    def __init__(self, name):
+        self.name = name
+
+class Student(Person):
+
+    def __init__(self, name, student_id):
+        super().__init__(name)
+        self.student_id = student_id
+
+s = Student("Ali", 1024)
+
+print(s.name)
+print(s.student_id)</code></pre>
+
+<h3>Types of Inheritance</h3>
+
+<table>
+<tr><th>Type</th><th>Description</th></tr>
+<tr><td>Single</td><td>One child inherits from one parent.</td></tr>
+<tr><td>Multiple</td><td>One child inherits from multiple parents.</td></tr>
+<tr><td>Multilevel</td><td>A class inherits from a derived class.</td></tr>
+<tr><td>Hierarchical</td><td>Multiple children inherit from one parent.</td></tr>
+<tr><td>Hybrid</td><td>A combination of inheritance types.</td></tr>
+</table>
+
+<h3>Multiple Inheritance and MRO</h3>
+
+<pre><code>class A:
+    def show(self):
+        print("A")
+
+class B(A):
+    pass
+
+class C(A):
+    pass
+
+class D(B, C):
+    pass
+
+obj = D()
+
+obj.show()
+
+print(D.mro())</code></pre>
+
+<p>
+MRO stands for Method Resolution Order.
+It determines the order in which Python searches
+for attributes and methods in an inheritance hierarchy.
+</p>
+
+</section>
+
+<!-- PART 6 -->
+
+<section class="card" id="polymorphism">
+<h2>6. Polymorphism</h2>
+
+<p>
+Polymorphism means "many forms".
+It allows different objects to respond to the same
+interface or operation in different ways.
+</p>
+
+<h3>Method Overriding</h3>
+
+<pre><code>class Cat:
+
+    def speak(self):
+        return "Meow"
+
+class Dog:
+
+    def speak(self):
+        return "Woof"
+
+animals = [Cat(), Dog()]
+
+for animal in animals:
+    print(animal.speak())</code></pre>
+
+<h3>Duck Typing</h3>
+
+<p>
+Python often focuses on what an object can do
+rather than its exact class or inheritance hierarchy.
+</p>
+
+<pre><code>class PDF:
+
+    def read(self):
+        print("Reading PDF")
+
+class Document:
+
+    def read(self):
+        print("Reading document")
+
+def process_file(file):
+    file.read()
+
+process_file(PDF())
+process_file(Document())</code></pre>
+
+<div class="note">
+If an object supports the required behavior,
+it can often be used without checking its exact type.
+This is the central idea of Duck Typing.
+</div>
+
+<h3>Operator Overloading</h3>
+
+<p>
+Special methods allow classes to define how operators
+behave with their instances.
+</p>
+
+<pre><code>class Vector:
+
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __add__(self, other):
+        return Vector(
+            self.x + other.x,
+            self.y + other.y
+        )
+
+v1 = Vector(2, 3)
+v2 = Vector(4, 5)
+
+v3 = v1 + v2
+
+print(v3.x, v3.y)</code></pre>
+
+</section>
+
+<!-- PART 7 -->
+
+<section class="card" id="abstraction">
+<h2>7. Abstraction</h2>
+
+<p>
+Abstraction hides implementation details and exposes
+only the essential operations required by the user.
+</p>
+
+<p>
+Python supports abstract classes through the abc module.
+</p>
+
+<pre><code>from abc import ABC, abstractmethod
+
+class Payment(ABC):
+
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+class CreditCardPayment(Payment):
+
+    def pay(self, amount):
+        print(f"Paid {amount} using credit card")
+
+class CashPayment(Payment):
+
+    def pay(self, amount):
+        print(f"Paid {amount} using cash")
+
+payment = CreditCardPayment()
+payment.pay(500)</code></pre>
+
+<div class="warning">
+A class with unimplemented abstract methods cannot normally
+be instantiated. Concrete subclasses must implement
+the required abstract methods.
+</div>
+
+<h3>Abstraction vs Encapsulation</h3>
+
+<table>
+<tr><th>Abstraction</th><th>Encapsulation</th></tr>
+<tr><td>Hides unnecessary implementation details.</td><td>Organizes state and controls access.</td></tr>
+<tr><td>Focuses on what an object does.</td><td>Focuses on how internal state is managed.</td></tr>
+<tr><td>Often uses abstract classes and interfaces.</td><td>Uses methods, properties and conventions.</td></tr>
+</table>
+
+</section>
+
+<!-- PART 8 -->
+
+<section class="card" id="special">
+<h2>8. Special Methods (Dunder Methods)</h2>
+
+<p>
+Special methods are methods with double underscores
+at the beginning and end of their names.
+They let custom objects integrate with Python syntax
+and built-in operations.
+</p>
+
+<table>
+<tr><th>Method</th><th>Purpose</th></tr>
+<tr><td>__init__</td><td>Initialize an instance.</td></tr>
+<tr><td>__str__</td><td>Human-readable string representation.</td></tr>
+<tr><td>__repr__</td><td>Developer-oriented representation.</td></tr>
+<tr><td>__len__</td><td>Define behavior for len().</td></tr>
+<tr><td>__eq__</td><td>Define equality comparison.</td></tr>
+<tr><td>__lt__</td><td>Define less-than comparison.</td></tr>
+<tr><td>__add__</td><td>Define addition.</td></tr>
+<tr><td>__contains__</td><td>Define membership testing.</td></tr>
+<tr><td>__iter__</td><td>Return an iterator.</td></tr>
+<tr><td>__next__</td><td>Return the next iterator item.</td></tr>
+<tr><td>__call__</td><td>Make an instance callable.</td></tr>
+</table>
+
+<h3>__str__ and __repr__</h3>
+
+<pre><code>class Book:
+
+    def __init__(self, title, author):
+        self.title = title
+        self.author = author
+
+    def __str__(self):
+        return f"{self.title} by {self.author}"
+
+    def __repr__(self):
+        return (
+            f"Book(title={self.title!r}, "
+            f"author={self.author!r})"
+        )
+
+book = Book("Clean Code", "Robert Martin")
+
+print(book)
+print(repr(book))</code></pre>
+
+<h3>__len__</h3>
+
+<pre><code>class Playlist:
+
+    def __init__(self, songs):
+        self.songs = songs
+
+    def __len__(self):
+        return len(self.songs)
+
+playlist = Playlist(["A", "B", "C"])
+
+print(len(playlist))</code></pre>
+
+<h3>__eq__</h3>
+
+<pre><code>class Product:
+
+    def __init__(self, product_id):
+        self.product_id = product_id
+
+    def __eq__(self, other):
+        if not isinstance(other, Product):
+            return NotImplemented
+
+        return self.product_id == other.product_id
+
+p1 = Product(101)
+p2 = Product(101)
+
+print(p1 == p2)</code></pre>
+
+<h3>Context Manager: __enter__ and __exit__</h3>
+
+<p>
+These methods allow an object to work with the
+with statement and manage resources.
+</p>
+
+<pre><code>class MyContext:
+
+    def __enter__(self):
+        print("Resource opened")
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        print("Resource closed")
+        return False
+
+with MyContext():
+    print("Working...")</code></pre>
+
+</section>
+
+<!-- PART 9 -->
+
+<section class="card" id="composition">
+<h2>9. Composition</h2>
+
+<p>
+Composition means building a class by combining
+objects of other classes.
+It represents a HAS-A relationship.
+</p>
+
+<pre><code>class Engine:
+
+    def start(self):
+        print("Engine started")
+
+class Car:
+
+    def __init__(self):
+        self.engine = Engine()
+
+    def start(self):
+        self.engine.start()
+        print("Car started")
+
+car = Car()
+car.start()</code></pre>
+
+<h3>Inheritance vs Composition</h3>
+
+<table>
+<tr><th>Inheritance</th><th>Composition</th></tr>
+<tr><td>IS-A relationship</td><td>HAS-A relationship</td></tr>
+<tr><td>Reuses behavior through a hierarchy.</td><td>Reuses behavior through collaboration.</td></tr>
+<tr><td>Can create tight coupling.</td><td>Often provides more flexibility.</td></tr>
+</table>
+
+<div class="note">
+Prefer composition when a class needs another object's
+functionality without being a specialized version of it.
+</div>
+
+</section>
+
+<!-- PART 10 -->
+
+<section class="card" id="properties">
+<h2>10. Properties and Decorators</h2>
+
+<p>
+Properties allow controlled attribute access using
+attribute-like syntax.
+They are commonly used for validation and computed values.
+</p>
+
+<pre><code>class Product:
+
+    def __init__(self, price):
+        self._price = price
+
+    @property
+    def price(self):
+        return self._price
+
+    @price.setter
+    def price(self, value):
+        if value < 0:
+            raise ValueError("Price cannot be negative")
+
+        self._price = value
+
+product = Product(100)
+
+print(product.price)
+
+product.price = 200</code></pre>
+
+<h3>Why use @property?</h3>
+
+<ul>
+<li>Validate values before updating attributes.</li>
+<li>Hide internal implementation details.</li>
+<li>Provide computed attributes.</li>
+<li>Change implementation without changing the public interface.</li>
+</ul>
+
+</section>
+
+<!-- PART 11 -->
+
+<section class="card" id="solid">
+<h2>11. SOLID Principles</h2>
+
+<p>
+SOLID is a collection of five design principles
+that help create maintainable and extensible
+object-oriented software.
+</p>
+
+<h3>1. Single Responsibility Principle (SRP)</h3>
+<p>
+A class should have one primary responsibility
+and one main reason to change.
+</p>
+
+<h3>2. Open/Closed Principle (OCP)</h3>
+<p>
+Software entities should be open for extension
+but closed for modification.
+</p>
+
+<h3>3. Liskov Substitution Principle (LSP)</h3>
+<p>
+Objects of a subclass should be usable wherever
+objects of its parent class are expected,
+without breaking correctness.
+</p>
+
+<h3>4. Interface Segregation Principle (ISP)</h3>
+<p>
+Clients should not be forced to depend on
+methods they do not use.
+</p>
+
+<h3>5. Dependency Inversion Principle (DIP)</h3>
+<p>
+High-level modules should depend on abstractions,
+not concrete low-level implementations.
+</p>
+
+</section>
+
+<!-- PART 12 -->
+
+<section class="card" id="project">
+<h2>12. Practical Project: Library Management System</h2>
+
+<p>
+The following example combines classes, objects,
+encapsulation, inheritance, composition and methods.
+</p>
+
+<pre><code>class Book:
+
+    def __init__(self, title, author):
+        self.title = title
+        self.author = author
+        self.is_available = True
+
+    def borrow(self):
+        if not self.is_available:
+            raise ValueError("Book is not available")
+
+        self.is_available = False
+
+    def return_book(self):
+        if self.is_available:
+            raise ValueError("Book is already available")
+
+        self.is_available = True
+
+    def __str__(self):
+        return f"{self.title} - {self.author}"
+
+
+class User:
+
+    def __init__(self, name, user_id):
+        self.name = name
+        self.user_id = user_id
+
+
+class Member(User):
+
+    def __init__(self, name, user_id):
+        super().__init__(name, user_id)
+        self.borrowed_books = []
+
+    def borrow_book(self, book):
+        book.borrow()
+        self.borrowed_books.append(book)
+
+    def return_book(self, book):
+        if book not in self.borrowed_books:
+            raise ValueError("This book was not borrowed by this member")
+
+        book.return_book()
+        self.borrowed_books.remove(book)
+
+
+class Library:
+
+    def __init__(self):
+        self.books = []
+
+    def add_book(self, book):
+        self.books.append(book)
+
+    def show_available_books(self):
+        for book in self.books:
+            if book.is_available:
+                print(book)
+
+
+# Creating objects
+
+library = Library()
+
+book1 = Book("Clean Code", "Robert Martin")
+book2 = Book("Python Crash Course", "Eric Matthes")
+
+library.add_book(book1)
+library.add_book(book2)
+
+member = Member("Sara", 101)
+
+member.borrow_book(book1)
+
+library.show_available_books()
+
+member.return_book(book1)
+
+library.show_available_books()</code></pre>
+
+<h3>Concepts used in this project</h3>
+
+<ul>
+<li>Classes and Objects</li>
+<li>Constructors and Instance Attributes</li>
+<li>Instance Methods</li>
+<li>Inheritance and super()</li>
+<li>Composition through object relationships</li>
+<li>Exception Handling</li>
+</ul>
+
+</section>
+
+<section class="card">
+<h2>Final Review</h2>
+
+<table>
+<tr><th>Concept</th><th>Core Meaning</th></tr>
+<tr><td>Class</td><td>Blueprint for creating objects.</td></tr>
+<tr><td>Object</td><td>Instance of a class.</td></tr>
+<tr><td>self</td><td>Reference to the current instance.</td></tr>
+<tr><td>Encapsulation</td><td>Organizing state and controlling access.</td></tr>
+<tr><td>Inheritance</td><td>Reusing and extending class behavior.</td></tr>
+<tr><td>Polymorphism</td><td>Different objects supporting common operations.</td></tr>
+<tr><td>Abstraction</td><td>Hiding implementation details.</td></tr>
+<tr><td>Composition</td><td>Combining objects to build functionality.</td></tr>
+<tr><td>Property</td><td>Controlled attribute access.</td></tr>
+<tr><td>SOLID</td><td>Principles for maintainable software design.</td></tr>
+</table>
+
+<div class="note">
+<strong>Final Advice:</strong>
+Do not learn OOP only by memorizing definitions.
+Practice designing systems, identifying objects,
+assigning responsibilities and managing relationships.
+That is where real OOP skills develop.
+</div>
+</section>
+
+<footer class="footer">
+    Python Learning Series — Object-Oriented Programming
+    <br>
+    From Python Fundamentals to Software Design
+</footer>
+
+</div>
+</body>
+</html>
+
